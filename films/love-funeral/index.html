@@ -41,6 +41,62 @@
   @media(max-width:600px){.credits{grid-template-columns:1fr}}
   .credits dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
   .credits dd{margin:0;color:var(--soft)}
+
+  /* ---- Moviola ---- */
+  .mv-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+  @media(max-width:880px){.mv-intro{grid-template-columns:minmax(0,1fr)}}
+  .mv-intro p{color:var(--soft)}
+  .mv-teaser{position:relative;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,#2b3a33 0,#121815 70%);padding:22px;cursor:pointer;overflow:hidden}
+  .mv-teaser svg{width:100%;height:auto;display:block}
+  .mv-teaser .go{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap}
+  .mv-teaser:hover .reel-g{animation-play-state:running}
+  .reel-g{transform-box:fill-box;transform-origin:center;animation:mvspin 2.4s linear infinite;animation-play-state:paused}
+  @keyframes mvspin{to{transform:rotate(360deg)}}
+
+  .mv{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 20%,#1d2622 0,#070908 75%);display:none;overflow:auto;padding:18px}
+  .mv.on{display:block}
+  .mv-close{position:fixed;top:14px;right:16px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
+  .mv-machine{max-width:980px;margin:10px auto 0;background:linear-gradient(#3b4a42,#2a3530);border:1px solid #55665c;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);padding:18px 20px 20px;color:#e7efe9}
+  .mv-plate{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#c9d6cd;margin-bottom:10px}
+  .mv-plate b{background:#1a211d;border:1px solid #66786d;border-radius:4px;padding:5px 10px;color:#e8d9a8}
+  .mv-reels{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 6% -26px;position:relative;z-index:1}
+  .mv-reels svg{width:min(150px,26vw);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .mv-reels .film{flex:1;height:3px;background:#0c0f0d;border-radius:2px;margin-bottom:46px}
+  .mv-screen{position:relative;background:#050605;border:10px solid #18201c;border-radius:14px;box-shadow:inset 0 0 0 2px #0b0e0c,0 0 0 2px #6b7d72;aspect-ratio:16/9;overflow:hidden}
+  .mv-screen #mv-yt,.mv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .mv-screen .glass{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+  .mv-screen .cover{position:absolute;inset:0;pointer-events:auto;cursor:pointer}
+  .mv-readout{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:14px 0 12px}
+  .mv-counter{display:flex;gap:6px;align-items:center;font:600 12px ui-monospace,Menlo,monospace;color:#b9c8be;letter-spacing:.12em}
+  .mv-counter span{background:#0b0e0c;border:1px solid #4d5d53;border-radius:5px;padding:6px 8px;color:#f0d98c;font-size:16px;letter-spacing:.08em;min-width:62px;text-align:center}
+  .mv-controls{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+  @media(max-width:700px){.mv-controls{grid-template-columns:1fr}}
+  .mv-keys{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .mv-btn{background:linear-gradient(#e9e2cf,#bfb69e);color:#1d1a12;border:1px solid #7d7460;border-bottom-width:3px;border-radius:9px;padding:9px 12px;font:700 13px/1 ui-monospace,Menlo,monospace;cursor:pointer;min-width:44px}
+  .mv-btn:active{transform:translateY(2px);border-bottom-width:1px}
+  .mv-btn.play{background:linear-gradient(#d24b3c,#9e2a20);color:#fff;border-color:#5e1812;min-width:64px;font-size:16px}
+  .mv-btn.on{background:linear-gradient(#f0d98c,#c9a94e)}
+  .mv-speed{display:flex;gap:6px;align-items:center;justify-content:center;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#b9c8be}
+  .mv-jog{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5d6e64,#1c2420 70%);border:2px solid #77897e;position:relative;cursor:grab;touch-action:none;justify-self:end}
+  .mv-jog:active{cursor:grabbing}
+  .mv-jog i{position:absolute;left:50%;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#e8d9a8;box-shadow:0 0 0 2px #2a2a20}
+  .mv-jog-l{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#b9c8be;text-align:center;margin-top:4px}
+  .mv-marks{margin-top:16px;border-top:1px dashed #5a6b61;padding-top:12px}
+  .mv-marks h4{margin:0 0 8px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#c9d6cd}
+  .mv-marklist{display:flex;flex-wrap:wrap;gap:8px}
+  .mv-marklist button{background:#f3efe2;color:#8a1f15;border:0;border-radius:3px;padding:6px 10px;font:700 13px 'Marker Felt','Comic Sans MS',cursive;transform:rotate(-1.5deg);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .mv-marklist em{color:#9fb0a5;font-size:13px}
+  .mv-rack{margin-top:16px;border-top:1px dashed #5a6b61;padding-top:12px}
+  .mv-rack h4{margin:0 0 8px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#c9d6cd}
+  .mv-cans{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .mv-can{background:#1a211d;border:1px solid #4d5d53;border-radius:10px;padding:6px;cursor:pointer;color:#e7efe9;text-align:left;font:inherit}
+  .mv-can:hover,.mv-can.on{border-color:#f0d98c}
+  .mv-can img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;filter:grayscale(1)}
+  .mv-can b{display:block;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;margin-top:6px}
+  .mv-can small{color:#9fb0a5;font-size:11px}
+  .mv-can.out small{color:#f0d98c}
+  .mv-help{color:#9fb0a5;font-size:12.5px;margin:12px 0 0;text-align:center}
+  .mv-help kbd{background:#0b0e0c;border:1px solid #4d5d53;border-radius:4px;padding:1px 6px;color:#e7efe9;font-size:11px}
 </style>
 </head>
 <body>
@@ -50,7 +106,7 @@
     <li><a href="#watch">Watch</a></li>
     <li><a href="#awards">Awards</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#shoot">From the shoot</a></li>
+    <li><a href="#moviola">Moviola</a></li>
     <li><a href="#credits">Credits</a></li>
   </ul>
 </div></div>
@@ -89,11 +145,70 @@
     <div class="pick">
       <button data-yt="GBeCB92evww" data-label="Official trailer"><img src="https://i.ytimg.com/vi/GBeCB92evww/hqdefault.jpg" alt=""><span><b>Official trailer</b><small>1:57</small></span></button>
       <a href="https://www.youtube.com/watch?v=FtZn9a8zavc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/FtZn9a8zavc/hqdefault.jpg" alt=""><span><b>Full film</b><small>1:13:11 · <span class="yt">18+, opens on YouTube ↗</span></small></span></a>
-      <a href="https://www.youtube.com/watch?v=qA0AN2Ixviw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/qA0AN2Ixviw/hqdefault.jpg" alt=""><span><b>Behind the camera</b><small>13:47 · <span class="yt">18+, opens on YouTube ↗</span></small></span></a>
-      <a href="https://www.youtube.com/watch?v=7z2T4uvPvXM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/7z2T4uvPvXM/hqdefault.jpg" alt=""><span><b>Take one, uncut — Zhan's camera</b><small>1h 20m · <span class="yt">18+, opens on YouTube ↗</span></small></span></a>
     </div>
   </div>
 </div></section>
+
+<section id="moviola"><div class="wrap">
+  <div class="mv-intro">
+    <div>
+      <div class="eyebrow">Moviola</div>
+      <h2>Enter the Moviola</h2>
+      <p>Watch the trailer and the original phone files the way films used to be cut: on an upright editing machine. Thread any reel from the rack. Run it at quarter speed, step through it one frame at a time, scrub it with the jog wheel, and mark the frames you like with a grease pencil.</p>
+      <p class="note">The counter reads 35 mm footage: 16 frames to a foot, 24 frames a second.</p>
+      <div class="btns" style="margin-top:14px"><button class="btn gold" id="mv-open">Enter the Moviola →</button></div>
+    </div>
+    <div class="mv-teaser" id="mv-teaser" role="button" tabindex="0" aria-label="Enter the Moviola">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <g class="reel-g"><circle cx="95" cy="70" r="58" fill="#1a201c" stroke="#8a9b90" stroke-width="3"/><circle cx="95" cy="70" r="40" fill="none" stroke="#33403a" stroke-width="14"/><g fill="#0a0c0b"><circle cx="95" cy="38" r="11"/><circle cx="122" cy="86" r="11"/><circle cx="68" cy="86" r="11"/></g><circle cx="95" cy="70" r="9" fill="#b9c8be"/></g>
+        <g class="reel-g"><circle cx="305" cy="70" r="58" fill="#1a201c" stroke="#8a9b90" stroke-width="3"/><circle cx="305" cy="70" r="40" fill="none" stroke="#33403a" stroke-width="14"/><g fill="#0a0c0b"><circle cx="305" cy="38" r="11"/><circle cx="332" cy="86" r="11"/><circle cx="278" cy="86" r="11"/></g><circle cx="305" cy="70" r="9" fill="#b9c8be"/></g>
+        <path d="M95 128 L150 150 M305 128 L250 150" stroke="#0c0f0d" stroke-width="3"/>
+        <rect x="120" y="140" width="160" height="96" rx="10" fill="#2f3b35" stroke="#6b7d72" stroke-width="3"/>
+        <rect x="134" y="150" width="132" height="76" rx="4" fill="#050605"/>
+        <image href="https://i.ytimg.com/vi/GBeCB92evww/hqdefault.jpg" x="134" y="146" width="132" height="84" preserveAspectRatio="xMidYMid slice" clip-path="inset(4px 0 4px 0)" style="filter:grayscale(1)"/>
+      </svg>
+      <span class="btn primary go">▶ Enter</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="mv" id="mv" role="dialog" aria-modal="true" aria-label="Moviola">
+  <button class="mv-close" id="mv-close" aria-label="Leave the Moviola">✕</button>
+  <div class="mv-machine">
+    <div class="mv-plate"><span>MOVIOLA · MODEL LF-21</span><b id="mv-title">LOVE FUNERAL · TRAILER</b></div>
+    <div class="mv-reels"><span><svg viewBox="0 0 100 100" aria-hidden="true"><g class="reel-g">
+  <circle cx="50" cy="50" r="48" fill="#1a201c" stroke="#8a9b90" stroke-width="2"/>
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#33403a" stroke-width="10"/>
+  <g fill="#0a0c0b"><circle cx="50" cy="22" r="10"/><circle cx="74" cy="64" r="10"/><circle cx="26" cy="64" r="10"/></g>
+  <circle cx="50" cy="50" r="8" fill="#b9c8be"/><rect x="47" y="40" width="6" height="20" fill="#1a201c"/>
+</g></svg></span><span class="film"></span><span><svg viewBox="0 0 100 100" aria-hidden="true"><g class="reel-g">
+  <circle cx="50" cy="50" r="48" fill="#1a201c" stroke="#8a9b90" stroke-width="2"/>
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#33403a" stroke-width="10"/>
+  <g fill="#0a0c0b"><circle cx="50" cy="22" r="10"/><circle cx="74" cy="64" r="10"/><circle cx="26" cy="64" r="10"/></g>
+  <circle cx="50" cy="50" r="8" fill="#b9c8be"/><rect x="47" y="40" width="6" height="20" fill="#1a201c"/>
+</g></svg></span></div>
+    <div class="mv-screen"><div id="mv-yt"></div><div class="glass"></div><div class="cover" id="mv-cover" title="Play / pause"></div></div>
+    <div class="mv-readout">
+      <div class="mv-counter">FEET <span id="mv-feet">0000</span> + FR <span id="mv-fr">00</span></div>
+      <div class="mv-counter">TC <span id="mv-tc" style="min-width:110px">00:00:00:00</span></div>
+    </div>
+    <div class="mv-controls">
+      <div class="mv-keys">
+        <button class="mv-btn" id="mv-back" title="Back one frame (←)">◀ FR</button>
+        <button class="mv-btn play" id="mv-play" title="Run / stop (space)">▶</button>
+        <button class="mv-btn" id="mv-fwd" title="Forward one frame (→)">FR ▶</button>
+        <button class="mv-btn" id="mv-mark" title="Grease-pencil mark (M)">✎ MARK</button>
+      </div>
+      <div class="mv-speed">SPEED
+        <button class="mv-btn" data-rate="0.25">¼</button><button class="mv-btn" data-rate="0.5">½</button><button class="mv-btn on" data-rate="1">1×</button><button class="mv-btn" data-rate="2">2×</button>
+      </div>
+      <div><div class="mv-jog" id="mv-jog" title="Drag to scrub"><i></i></div><div class="mv-jog-l">JOG</div></div>
+    </div>
+    <div class="mv-rack"><h4>REEL RACK · THE TRAILER AND THE ORIGINAL PHONE FILES</h4><div class="mv-cans" id="mv-cans"></div></div>
+    <div class="mv-marks"><h4>GREASE-PENCIL MARKS</h4><div class="mv-marklist" id="mv-marks"><em>No marks yet. Press ✎ MARK on a frame you like.</em></div></div>
+    <p class="mv-help"><kbd>Space</kbd> run/stop · <kbd>←</kbd> <kbd>→</kbd> one frame · <kbd>M</kbd> mark · <kbd>Esc</kbd> leave</p>
+  </div>
+</div>
 
 <section id="awards"><div class="wrap">
   <div class="eyebrow">Awards</div>
@@ -124,20 +239,6 @@
   </div>
 </div></section>
 
-<section id="shoot"><div class="wrap">
-  <div class="eyebrow">From the shoot</div>
-  <h2>Straight from the phones</h2>
-  <p class="sub">A few of the original camera files, unedited. Click one to play it above; the longer takes are marked 18+ and open on YouTube.</p>
-  <div class="raw">
-    <button class="tile" data-yt="Xk3etEHgYuA"><img><span class="cap">Camera file 1<span class="meta">1h 12m · full take</span></span></button>
-    <button class="tile" data-yt="M3YT42lx-04"><img><span class="cap">Camera file 2<span class="meta">50 min</span></span></button>
-    <button class="tile" data-yt="tFa3OsgT9SA" data-label="Camera file 3"><img><span class="cap">Camera file 3<span class="meta">4:27</span></span></button>
-    <button class="tile" data-yt="bSCNExWXowQ" data-label="Camera file 4"><img><span class="cap">Camera file 4<span class="meta">6:35</span></span></button>
-    <button class="tile" data-yt="kh2VEyXaSec" data-label="Camera file 5"><img><span class="cap">Camera file 5<span class="meta">1:47</span></span></button>
-    <button class="tile" data-yt="kd-DNlHTKOM" data-label="Camera file 6"><img><span class="cap">Camera file 6<span class="meta">1:36</span></span></button>
-  </div>
-  <p class="note">All 28 files: <a href="https://www.youtube.com/playlist?list=PLEQX7QC9SchGqQzu5jN9wa4qPTd15H66E" target="_blank" rel="noopener">Love Funeral materials playlist on YouTube ↗</a></p>
-</div></section>
 
 <section id="credits"><div class="wrap">
   <div class="eyebrow">Credits</div>
@@ -161,6 +262,140 @@
 </main>
 
 <footer><div class="wrap">© Citizen Cinema · <a href="../../">Zhan Petrov — all films</a></div></footer>
+<script>
+(function () {
+  var FPS = 24;
+  // [YouTube id, label, length, plays here? (false = 18+ on YouTube, opens there)]
+  var REELS = [
+    ['GBeCB92evww','Trailer','1:57',1],
+    ['Xk3etEHgYuA','Camera 0117','1h 12m',0],['M3YT42lx-04','Camera 3657','50 min',0],['fUv5SheTygA','Camera 0141','20 min',0],
+    ['JGL9STZFJs8','Camera 3650','19 min',0],['bSCNExWXowQ','Camera 0146','6:35',1],['sU6MYJ3hEKw','Camera 0144','6:12',0],
+    ['tFa3OsgT9SA','Camera 2050','4:27',1],['ZM7aRwQbsE0','Camera 0142','2:46',1],['kh2VEyXaSec','Camera 3652','1:47',1],
+    ['kd-DNlHTKOM','Camera 3627','1:36',1],['8E8GRSnt8Fs','Camera 0143','1:02',1],['2MikDFvD2Zs','Camera 0114','1:01',1],
+    ['PBT5UoansEc','Camera 3649','0:39',1],['PwLw8ACRqcM','Camera 3623','0:37',1],['i62NYUh9Vyo','Camera 3631','0:34',1],
+    ['rPg27JbsJ94','Camera 3636','0:32',1],['23Fl5BeX8MQ','Camera 3630','0:28',1],['ZyhGN2htpEk','Camera 3625','0:18',1],
+    ['8gmb1XePeTI','Camera 0096','0:17',1],['WmW30NmAfAM','Camera 3641','0:10',1],['HSYjYmJ8QmI','Camera 3658','0:09',1],
+    ['A0nea1rOnqQ','Camera 3634','0:07',1],['0jDN-GxY6F0','Camera 3624','0:06',1],['HQCj5x5lNm4','Camera 3629','0:03',0]
+  ];
+  var VIDEO = REELS[0][0];
+  var mv = document.getElementById('mv'), player = null, ready = false, rate = 1, timer = null, marks = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; };
+  var reels = function () { return mv.querySelectorAll('.reel-g'); };
+
+  function loadApi(cb) {
+    if (window.YT && YT.Player) return cb();
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (prev) prev(); cb(); };
+    if (!document.getElementById('yt-api')) {
+      var s = document.createElement('script'); s.id = 'yt-api'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    }
+  }
+  function t() { return ready ? player.getCurrentTime() || 0 : 0; }
+  function playing() { return ready && player.getPlayerState() === 1; }
+  function readout() {
+    var f = Math.floor(t() * FPS + 1e-6);
+    $('mv-feet').textContent = pad(Math.floor(f / 16), 4);
+    $('mv-fr').textContent = pad(f % 16, 2);
+    var s = Math.floor(f / FPS);
+    $('mv-tc').textContent = pad(Math.floor(s / 3600), 2) + ':' + pad(Math.floor(s / 60) % 60, 2) + ':' + pad(s % 60, 2) + ':' + pad(f % FPS, 2);
+    var on = playing();
+    $('mv-play').textContent = on ? '❚❚' : '▶';
+    reels().forEach(function (r) { r.style.animationPlayState = on ? 'running' : 'paused'; r.style.animationDuration = (2.4 / rate) + 's'; });
+  }
+  function open() {
+    mv.classList.add('on'); document.body.style.overflow = 'hidden';
+    loadApi(function () {
+      if (player) return;
+      player = new YT.Player('mv-yt', {
+        host: 'https://www.youtube-nocookie.com', videoId: VIDEO,
+        playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, disablekb: 1, iv_load_policy: 3 },
+        events: { onReady: function () { ready = true; readout(); } }
+      });
+    });
+    timer = setInterval(readout, 80);
+  }
+  function close() {
+    mv.classList.remove('on'); document.body.style.overflow = '';
+    if (ready) player.pauseVideo();
+    clearInterval(timer);
+  }
+  function toggle() { if (!ready) return; playing() ? player.pauseVideo() : player.playVideo(); }
+  function step(dir) {
+    if (!ready) return;
+    player.pauseVideo();
+    var f = Math.round(t() * FPS) + dir;
+    player.seekTo(Math.max(0, f / FPS + 0.001), true);
+    setTimeout(readout, 120);
+  }
+  function setRate(r) {
+    rate = r; if (ready) player.setPlaybackRate(r);
+    mv.querySelectorAll('[data-rate]').forEach(function (b) { b.classList.toggle('on', +b.dataset.rate === r); });
+  }
+  function mark() {
+    if (!ready) return;
+    var now = t(); marks.push(now); marks.sort(function (a, b) { return a - b; });
+    $('mv-marks').innerHTML = marks.map(function (m) {
+      var f = Math.floor(m * FPS);
+      return '<button data-t="' + m + '" title="Go to this frame">' + pad(Math.floor(f / 16), 4) + '+' + pad(f % 16, 2) + '</button>';
+    }).join('');
+  }
+
+  var cans = document.getElementById('mv-cans');
+  cans.innerHTML = REELS.map(function (r, i) {
+    return '<button class="mv-can' + (i === 0 ? ' on' : '') + (r[3] ? '' : ' out') + '" data-i="' + i + '"><img src="https://i.ytimg.com/vi/' + r[0] + '/mqdefault.jpg" alt="" loading="lazy"><b>' + r[1].toUpperCase() + '</b><small>' + r[2] + (r[3] ? '' : ' · 18+, YouTube ↗') + '</small></button>';
+  }).join('');
+  cans.addEventListener('click', function (e) {
+    var b = e.target.closest('.mv-can'); if (!b) return;
+    var r = REELS[+b.dataset.i];
+    if (!r[3]) { if (ready) player.pauseVideo(); window.open('https://www.youtube.com/watch?v=' + r[0], '_blank', 'noopener'); return; }
+    if (!ready) return;
+    cans.querySelectorAll('.mv-can').forEach(function (c) { c.classList.toggle('on', c === b); });
+    document.getElementById('mv-title').textContent = 'LOVE FUNERAL · ' + r[1].toUpperCase();
+    marks = []; $('mv-marks').innerHTML = '<em>No marks yet. Press ✎ MARK on a frame you like.</em>';
+    player.cueVideoById(r[0]); player.setPlaybackRate(rate);
+    document.querySelector('.mv-screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(readout, 300);
+  });
+
+  $('mv-open').addEventListener('click', open);
+  $('mv-teaser').addEventListener('click', open);
+  $('mv-teaser').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  $('mv-close').addEventListener('click', close);
+  $('mv-play').addEventListener('click', toggle);
+  $('mv-cover').addEventListener('click', toggle);
+  $('mv-back').addEventListener('click', function () { step(-1); });
+  $('mv-fwd').addEventListener('click', function () { step(1); });
+  $('mv-mark').addEventListener('click', mark);
+  mv.querySelectorAll('[data-rate]').forEach(function (b) { b.addEventListener('click', function () { setRate(+b.dataset.rate); }); });
+  $('mv-marks').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-t]'); if (!b || !ready) return;
+    player.pauseVideo(); player.seekTo(+b.dataset.t, true); setTimeout(readout, 120);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!mv.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === ' ') { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'm' || e.key === 'M') mark();
+  });
+
+  // Jog wheel: one full turn = 2 seconds of film
+  var jog = $('mv-jog'), dragging = false, lastA = 0, turn = 0;
+  function angle(e) { var r = jog.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); }
+  jog.addEventListener('pointerdown', function (e) { if (!ready) return; dragging = true; lastA = angle(e); jog.setPointerCapture(e.pointerId); player.pauseVideo(); });
+  jog.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var a = angle(e), d = a - lastA;
+    if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+    lastA = a; turn += d;
+    jog.style.transform = 'rotate(' + turn + 'rad)';
+    player.seekTo(Math.max(0, t() + d / (2 * Math.PI) * 2), true);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { jog.addEventListener(ev, function () { dragging = false; readout(); }); });
+})();
+</script>
 <script src="../../assets/hub.js"></script>
 </body>
 </html>
