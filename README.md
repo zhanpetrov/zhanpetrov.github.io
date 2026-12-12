@@ -15,8 +15,7 @@ To fill:
 4. **Behind-the-scenes photos**: camera, lighting, sound or live switcher.
 5. **Gear list**: cameras, lights, audio, OBS / ATEM.
 6. Your role on **Precipice** and **Nomad Trilogy: Faultline**; details for **Love Funeral** and **Helen**.
-7. A 9:16 **Digital Cowboy** launch reel.
-8. `resume.pdf` in this folder.
+7. `resume.pdf` in this folder.
 
 For a video, replace its placeholder `<div class="todo box">…</div>` with:
 
