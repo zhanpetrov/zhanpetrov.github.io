@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way Things Seem to Be — a portrait of Rob Nilsson, by Zhan Petrov</title>
+<meta name="description" content="The Way Things Seem to Be: a 224-minute documentary portrait of filmmaker Rob Nilsson, directed and edited by Zhan Petrov. Full film, trailer, premiere Q&A and a 125-scene index.">
+<link rel="stylesheet" href="../../assets/hub.css">
+<style>
+  .film-hero{background:radial-gradient(ellipse at 80% 0%,#2b2414 0,transparent 55%)}
+  .player-box{max-width:960px}
+
+  /* Volume tabs, like the Vol. I / Vol. II index in Drive */
+  .vol-tabs{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+  .vol-tab{flex:1 1 220px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--text);padding:14px 18px;font:inherit;cursor:pointer}
+  .vol-tab b{display:block;font-size:20px;letter-spacing:-.01em}
+  .vol-tab span{color:var(--muted);font-size:13px}
+  .vol-tab[aria-pressed="true"]{border-color:var(--gold);background:#1d1910}
+  .vol-tab[aria-pressed="true"] b{color:var(--gold)}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+  .filters input{flex:1 1 260px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:10px 16px;font:inherit;font-size:14px}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--soft);padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
+  .person-filter{display:none;align-items:center;gap:10px;background:#1d1910;border:1px solid #4a3d22;border-radius:999px;padding:4px 6px 4px 4px;font-size:14px}
+  .person-filter.on{display:inline-flex}
+  .person-filter img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .person-filter button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+  .count{color:var(--muted);font-size:13px;margin:4px 0 14px}
+
+  .scene{display:grid;grid-template-columns:260px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+  @media(max-width:720px){.scene{grid-template-columns:1fr}}
+  .scene.on{border-color:var(--gold)}
+  .thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .thumb:hover img{transform:scale(1.04)}
+  .thumb .play{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+  .thumb.noimg{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+  .strip{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+  .strip img{width:64px;height:40px;object-fit:cover;border-radius:4px;cursor:pointer;opacity:.75;border:1px solid var(--line)}
+  .strip img:hover{opacity:1}
+  .scene-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .sid{color:var(--gold);font-size:12px;letter-spacing:.1em;font-weight:600}
+  .tc{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .scene h3{margin:4px 0 8px;font-size:17px;line-height:1.35}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:4px;color:var(--soft)}
+  .faces{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .face{display:inline-flex;align-items:center;gap:8px;background:#1c1c20;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;font-size:13px;color:var(--text)}
+  .face:hover{border-color:var(--accent);text-decoration:none}
+  .face img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#000}
+  .face .imdb{background:#f5c518;color:#000;font-weight:800;font-size:9px;border-radius:3px;padding:1px 3px;margin-left:2px}
+  .film-refs{font-size:13px;color:var(--muted);margin:4px 0}
+  .film-refs a{margin-right:10px}
+  details.words summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:6px}
+  details.words p{color:var(--soft);font-size:15px;margin:10px 0 0}
+  .more{display:block;margin:10px auto 0;}
+
+  /* People in the film */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .person{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .person img{width:100%;aspect-ratio:1;object-fit:cover;background:#000;display:block}
+  .person .pi{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .person b{font-size:14px;line-height:1.25}
+  .person .role{font-size:12px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .person .acts{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;font-size:12px}
+  .person .acts button{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;font-size:12px}
+  .imdb-btn{background:#f5c518;color:#000 !important;font-weight:800;font-size:11px;border-radius:4px;padding:2px 6px}
+  .imdb-btn:hover{text-decoration:none;filter:brightness(1.1)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="back" href="../../">← Zhan Petrov</a>
+  <ul>
+    <li><a href="#watch">Watch</a></li>
+    <li><a href="#index">Scene index</a></li>
+    <li><a href="#people">People</a></li>
+    <li><a href="#videos">Trailer &amp; Q&amp;A</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#credits">Credits</a></li>
+    <li><a href="#links">Links</a></li>
+    <li><a href="archive/"><b>Full archive →</b></a></li>
+  </ul>
+</div></div>
+
+<header class="film-hero"><div class="wrap">
+  <div class="eyebrow">Directed &amp; edited by Zhan Petrov · Produced by Rob Nilsson</div>
+  <h1>The Way Things Seem to Be</h1>
+  <div class="facts"><span>2025/2026</span><span>Feature documentary</span><span>224 min · two volumes</span><span>Color</span><span>World premiere presented by the California Film Institute</span></div>
+  <p class="lede">A portrait of the life and work of Rob Nilsson, the Caméra d'Or and Sundance Grand Jury Prize–winning pioneer of Direct Action cinema, told across 125 scenes in his own words and those of the people who made films with him.</p>
+  <div class="btns">
+    <a class="btn primary" href="#index">▶ Scene index</a>
+    <a class="btn" href="#people">People in the film</a>
+    <button class="btn" data-yt="izrzYdDsYCs" data-label="Official trailer">Trailer</button>
+    <a class="btn gold" href="archive/">Full interactive archive →</a>
+    <a class="btn" href="https://www.robnilssonartforms.com" target="_blank" rel="noopener">Rob Nilsson Art Forms ↗</a>
+  </div>
+</div></header>
+
+<main>
+<section id="watch"><div class="wrap">
+  <div class="eyebrow">Watch</div>
+  <h2 data-now-playing>Official trailer</h2>
+  <div class="player-box">
+    <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/izrzYdDsYCs?rel=0" title="The Way Things Seem to Be" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn" data-yt="izrzYdDsYCs" data-label="Official trailer">Trailer · 4:42</button>
+      <button class="btn" data-yt="jK8zvI0yxd0" data-label="Volume II">▶ Volume II · 1:59:35</button>
+      <button class="btn" data-yt="jQ6oLQT_aUs">Volume I · 1:47:28 ↗</button>
+      <button class="btn" data-yt="y7BMH_AeiNA">Full feature · 3:44:23 ↗</button>
+    </div>
+    <p class="note">Volume II plays right here. Volume I and the full feature are marked 18+ on YouTube, so they open on YouTube at the exact moment you pick.</p>
+  </div>
+</div></section>
+
+<section id="index"><div class="wrap">
+  <div class="eyebrow">Scene index</div>
+  <h2>Every scene, every voice</h2>
+  <p class="sub">All 125 scenes with their timecodes, frames, the people in them and their words in full. Click a frame to watch that scene.</p>
+
+  <div class="vol-tabs" id="vol-tabs">
+    <button class="vol-tab" data-vol="1"><b>Volume I</b><span>51 scenes · 1:47:28</span></button>
+    <button class="vol-tab" data-vol="2"><b>Volume II</b><span>74 scenes · 1:59:35</span></button>
+    <button class="vol-tab" data-vol="0"><b>All scenes</b><span>125 scenes · 3:44:23</span></button>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search words, people, films…" aria-label="Search scenes">
+    <span class="person-filter" id="person-filter"></span>
+  </div>
+  <div class="filters" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div id="scenes"></div>
+  <button class="btn more" id="more" hidden>Show more scenes</button>
+</div></section>
+
+<section id="people"><div class="wrap">
+  <div class="eyebrow">People in the film</div>
+  <h2>70 voices</h2>
+  <p class="sub">Collaborators, actors, crew and friends of Rob Nilsson who appear or are discussed in the film. Pick anyone to see their scenes, or open their IMDb page.</p>
+  <div class="people" id="people-grid"></div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="eyebrow">Trailer &amp; Q&amp;A</div>
+  <h2>More to watch</h2>
+  <div class="grid g3">
+    <button class="tile" data-yt="izrzYdDsYCs" data-label="Official trailer"><img><span class="cap">Official trailer<span class="meta">4:42</span></span></button>
+    <button class="tile" data-yt="0jb9m1x6gbQ" data-label="Premiere Q&amp;A"><img><span class="cap">Q&amp;A — The Way Things Seem to Be<span class="meta">28 min</span></span></button>
+    <button class="tile" data-yt="uoqRGA4-K-s" data-label="Rob Nilsson — director's statement"><img><span class="cap">Rob Nilsson — director's statement<span class="meta">7:03</span></span></button>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow">About</div>
+  <h2>A portrait in two volumes</h2>
+  <div class="grid g2">
+    <div style="color:var(--soft)">
+      <p>The film follows Rob Nilsson from a childhood in Rhinelander, Wisconsin, through <i>Northern Lights</i>, the Sundance Grand Prize for <i>Heat and Sunlight</i>, the <i>9@Night</i> film cycle and decades of improvised Direct Action cinema, much of it made on the streets of San Francisco's Tenderloin.</p>
+      <p>It runs 224 minutes in two volumes with an intermission. Each of its 125 scenes is tagged by theme (poetics, politics, erotics) and by what drives it (love, hate, need, want), which is how the scene index is organised.</p>
+    </div>
+    <div class="grid g2" style="align-content:start">
+      <div class="card"><span class="meta">Scenes</span><h3>125</h3><p>51 in Volume I · 74 in Volume II</p></div>
+      <div class="card"><span class="meta">Running time</span><h3>3 h 44 min</h3><p>Intermission at 1:41:26</p></div>
+      <div class="card"><span class="meta">Media</span><h3>200 TB+</h3><p>Mixed-format archive, ingested and organised for the edit</p></div>
+      <div class="card"><span class="meta">Sound</span><h3>Al Nelson</h3><p>Supervising sound designer, Skywalker Sound</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <div class="eyebrow">Credits</div>
+  <h2>Credits</h2>
+  <dl class="credits">
+    <dt>Directed &amp; edited by</dt><dd>Zhan Petrov</dd>
+    <dt>Produced by</dt><dd>Rob Nilsson</dd>
+    <dt>Supervising sound designer</dt><dd>Al Nelson (Skywalker Sound)</dd>
+    <dt>Presented by</dt><dd>Rob Nilsson Art Forms</dd>
+  </dl>
+</div></section>
+
+<section id="links"><div class="wrap">
+  <div class="eyebrow">Links</div>
+  <h2>Premiere, press &amp; Rob Nilsson Art Forms</h2>
+  <div class="grid g2">
+    <a class="card" href="https://www.robnilssonartforms.com" target="_blank" rel="noopener">
+      <span class="meta">robnilssonartforms.com</span>
+      <h3>Rob Nilsson Art Forms</h3>
+      <p>The home of Rob Nilsson's films, art and books, co-founded by Zhan Petrov. Restorations, screenings and streaming.</p>
+    </a>
+    <a class="card" href="https://rafaelfilm.cafilm.org/the-way-things-seem-to-be/" target="_blank" rel="noopener">
+      <span class="meta">California Film Institute · Smith Rafael Film Center</span>
+      <h3>World premiere</h3>
+      <p>Screening and conversation with director Zhan Petrov and producer Rob Nilsson.</p>
+    </a>
+  </div>
+  <div class="links-list" style="margin-top:18px">
+    <a class="btn" href="https://www.imdb.com/title/tt40876833/" target="_blank" rel="noopener">IMDb</a>
+    <a class="btn" href="https://filmfreeway.com/THEWAYTHINGSSEEMTOBE" target="_blank" rel="noopener">FilmFreeway</a>
+    <a class="btn" href="https://www.youtube.com/playlist?list=PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew" target="_blank" rel="noopener">4K playlist on YouTube</a>
+    <a class="btn" href="https://www.youtube.com/@robnilssonartforms" target="_blank" rel="noopener">Rob Nilsson Art Forms on YouTube</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© Rob Nilsson Art Forms · <a href="../../">Zhan Petrov — all films</a></div></footer>
+
+<script src="scenes.js"></script>
+<script>
+(function () {
+  var S = TW.scenes, P = TW.people, F = TW.films;
+  var FILM = 'y7BMH_AeiNA', VOL2 = 'jK8zvI0yxd0', PAGE = 20;
+  var state = { vol: 1, q: '', theme: '', vector: '', person: -1, shown: PAGE };
+  function tc(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Volume tabs
+  var tabs = document.getElementById('vol-tabs');
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('.vol-tab'); if (!b) return; state.vol = +b.dataset.vol; state.shown = PAGE; render(); });
+
+  // Theme chips
+  var chips = [['theme','POETICS','Poetics'],['theme','POLITICS','Politics'],['theme','EROTICS','Erotics'],['vector','LOVE','Love'],['vector','HATE','Hate'],['vector','NEED','Need'],['vector','WANT','Want']];
+  var chipBox = document.getElementById('chips');
+  chipBox.innerHTML = chips.map(function (c, i) { return '<button class="chip" data-i="' + i + '">' + c[2] + '</button>'; }).join('');
+  chipBox.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; var c = chips[b.dataset.i]; state[c[0]] = state[c[0]] === c[1] ? '' : c[1]; state.shown = PAGE; render(); });
+  document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); state.shown = PAGE; render(); });
+  document.getElementById('more').addEventListener('click', function () { state.shown += PAGE; render(); });
+
+  function setPerson(i) { state.person = i; state.vol = 0; state.shown = PAGE; render(); document.getElementById('index').scrollIntoView({ behavior: 'smooth' }); }
+  document.getElementById('person-filter').addEventListener('click', function (e) { if (e.target.closest('button')) { state.person = -1; render(); } });
+
+  function face(i) {
+    var p = P[i];
+    return '<a class="face" href="' + esc(p.imdb || '#') + '" target="_blank" rel="noopener" title="' + esc(p.role) + '"><img src="' + esc(p.img) + '" alt="" loading="lazy">' + esc(p.name) + (p.imdb ? ' <span class="imdb">IMDb</span>' : '') + '</a>';
+  }
+  function card(s) {
+    var inline = s.v === 2, id = inline ? VOL2 : FILM, t = inline ? s.vt : s.t;
+    var play = 'data-yt="' + id + '" data-t="' + t + '" data-label="' + esc(s.id + ' · ' + tc(s.t)) + '"';
+    var thumb = s.imgs.length
+      ? '<button class="thumb" ' + play + ' aria-label="Play scene ' + s.id + '"><img src="' + s.imgs[0] + '" alt="" loading="lazy"><span class="play">' + (inline ? '▶ ' : '↗ ') + tc(s.t) + '</span></button>'
+      : '<button class="thumb noimg" ' + play + '><span class="play">' + (inline ? '▶ ' : '↗ ') + tc(s.t) + '</span></button>';
+    var strip = s.imgs.length > 1 ? '<div class="strip">' + s.imgs.map(function (src) { return '<img src="' + src + '" alt="" loading="lazy" data-swap>'; }).join('') + '</div>' : '';
+    var people = s.people.length ? '<div class="faces">' + s.people.map(face).join('') + '</div>' : (s.voices.length ? '<div class="film-refs">' + esc(s.voices.join(', ')) + '</div>' : '');
+    var films = s.films.length ? '<div class="film-refs">Films: ' + s.films.map(function (i) { var f = F[i]; return f.imdb ? '<a href="' + esc(f.imdb) + '" target="_blank" rel="noopener"><i>' + esc(f.title) + '</i> (' + esc(f.year) + ')</a>' : '<i>' + esc(f.title) + '</i>'; }).join('') + '</div>' : '';
+    var words = '<details class="words"><summary>Read the scene</summary>' + s.text.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
+    return '<article class="scene" id="' + s.id + '"><div>' + thumb + strip + '</div><div>' +
+      '<div class="scene-head"><span class="sid">' + s.id + '</span><span class="tc">' + tc(s.t) + (inline ? ' · Vol. II ' + tc(s.vt) : '') + '</span>' +
+      '<span><span class="tag">' + s.theme + '</span><span class="tag">' + s.vector + '</span></span></div>' +
+      '<h3>' + esc(s.title) + '</h3>' + people + films + words + '</div></article>';
+  }
+
+  function matches(s) {
+    if (state.vol && s.v !== state.vol) return false;
+    if (state.theme && s.theme !== state.theme) return false;
+    if (state.vector && s.vector !== state.vector) return false;
+    if (state.person >= 0 && s.people.indexOf(state.person) < 0) return false;
+    if (state.q) {
+      var hay = (s.id + ' ' + s.title + ' ' + s.text.join(' ') + ' ' + s.voices.join(' ') + ' ' + s.people.map(function (i) { return P[i].name; }).join(' ') + ' ' + s.films.map(function (i) { return F[i].title; }).join(' ')).toLowerCase();
+      if (hay.indexOf(state.q) < 0) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    tabs.querySelectorAll('.vol-tab').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.vol === state.vol); });
+    chipBox.querySelectorAll('.chip').forEach(function (b) { var c = chips[b.dataset.i]; b.setAttribute('aria-pressed', state[c[0]] === c[1]); });
+    var pf = document.getElementById('person-filter');
+    if (state.person >= 0) { var p = P[state.person]; pf.innerHTML = '<img src="' + esc(p.img) + '" alt="">Scenes with ' + esc(p.name) + '<button aria-label="Clear">×</button>'; pf.classList.add('on'); }
+    else { pf.innerHTML = ''; pf.classList.remove('on'); }
+    var list = S.filter(matches);
+    document.getElementById('count').textContent = list.length + ' scene' + (list.length === 1 ? '' : 's');
+    document.getElementById('scenes').innerHTML = list.slice(0, state.shown).map(card).join('') || '<p class="meta">No scenes match.</p>';
+    document.getElementById('more').hidden = list.length <= state.shown;
+  }
+
+  // Frame strip: swap the big thumbnail
+  document.getElementById('scenes').addEventListener('click', function (e) {
+    var img = e.target.closest('[data-swap]'); if (!img) return;
+    img.closest('.scene').querySelector('.thumb img').src = img.src;
+  });
+
+  // People grid
+  document.getElementById('people-grid').innerHTML = P.map(function (p, i) { return { p: p, i: i }; })
+    .sort(function (a, b) { return b.p.n - a.p.n; })
+    .map(function (o) {
+      var p = o.p;
+      return '<div class="person"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"><div class="pi"><b>' + esc(p.name) + '</b><span class="role">' + esc(p.role) + '</span>' +
+        '<div class="acts"><button data-person="' + o.i + '">' + p.n + ' scene' + (p.n === 1 ? '' : 's') + ' →</button>' +
+        (p.imdb ? '<a class="imdb-btn" href="' + esc(p.imdb) + '" target="_blank" rel="noopener">IMDb</a>' : '') + '</div></div></div>';
+    }).join('');
+  document.getElementById('people-grid').addEventListener('click', function (e) { var b = e.target.closest('[data-person]'); if (b) setPerson(+b.dataset.person); });
+
+  render();
+})();
+</script>
+<script src="../../assets/hub.js"></script>
+</body>
+</html>

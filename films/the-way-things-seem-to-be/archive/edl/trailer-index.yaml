@@ -1,0 +1,295 @@
+# THE WAY THINGS SEEM TO BE — Official Film Trailer Scene Index & Film-as-Code Specification
+# Directed & Edited by Zhan Petrov | Produced by Rob Nilsson | Sound Mix by Al Nelson (Skywalker Sound)
+project:
+  title: "THE WAY THINGS SEEM TO BE — Official Trailer"
+  director: "Zhan Petrov"
+  producer: "Rob Nilsson"
+  duration_seconds: 282
+  duration_tc: "00:04:42:00"
+  fps: 30
+  youtube_id: "izrzYdDsYCs"
+  youtube_url: "https://www.youtube.com/watch?v=izrzYdDsYCs&list=PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew"
+  deliverables:
+    prores_422_hq_mov:
+      name: "TRAILERTHEWAYTHINGSSEEMTOBEAppleProRes422HQ.mov"
+      drive_id: "1QtVpIYIYIIorUel0c-UuioJCfvSjwmmX"
+      size_mb: 6410.09
+    rnaf_branded_mp4:
+      name: "TRAILERTHEWAYTHINGSSEEMTOBEROBNILSSONARTFORMS .mp4"
+      drive_id: "1TrhHmGK2Mttp6TOp0D0bRjZt3cimKvvo"
+      size_mb: 952.54
+    theatrical_web_mp4:
+      name: "THE WAY THINGS SEEM TO BE(TRAILER) .mp4"
+      drive_id: "17hqcM_PLBdvqy7x9h31DybRCfmwKps8t"
+      size_mb: 846.20
+beats:
+  - id: "TR-01"
+    beat: 1
+    timecode: "00:00 – 00:24"
+    start_seconds: 0
+    end_seconds: 24
+    duration_seconds: 24
+    title: "Fog on the Tracks \u2014 'COMING SOON: THE WAY THINGS SEEM TO BE'"
+    super_text: "COMING SOON \u00b7 THE WAY THINGS SEEM TO BE: A Portrait of the Life and Work of Rob Nilsson \u00b7 Directed by Zhan Petrov"
+    quote: "[Atmospheric opening score as Rob Nilsson emerges from the coastal fog along the railroad signal tracks, walking steadily toward Zhan Petrov's camera.]"
+    speaker: "Zhan Petrov (Camera) & Rob Nilsson"
+    source_scene_id: "V1-01"
+    source_feature_timecode: "00:00:15 / 02:20:18"
+    source_feature_seconds: 202
+    triad: "POETICS"
+    still: "assets/trailer/tr-01.jpg"
+  - id: "TR-02"
+    beat: 2
+    timecode: "00:24 – 00:52"
+    start_seconds: 24
+    end_seconds: 52
+    duration_seconds: 28
+    title: "Sunset Silhouette Manifesto \u2014 'LIFE AND WORK OF ROB NILSSON'"
+    super_text: "LIFE AND WORK OF ROB NILSSON \u00b7 45 FEATURE FILMS \u00b7 CANNES & SUNDANCE AWARDS \u00b7 12 LIFETIME ACHIEVEMENT & RETROSPECTIVE AWARDS \u00b7 450 PIECES OF ART (EQUATORIAL GUINEA, JAPAN, USA) \u00b7 BOOKS: WILD SURMISE (2013), FROM A REFUGEE OF TRISTAN DA CUNHA (2007) \u00b7 IN PROGRESS: RETURN TRIP, GIFT AND PUNISHMENT"
+    quote: "[Rob silhouetted in hat against a burning Bay Area sunset beside his car, as the full career typography builds line by line across the horizon.]"
+    speaker: "Title Manifesto"
+    source_scene_id: "V2-01"
+    source_feature_timecode: "01:41:30 / 03:22:17"
+    source_feature_seconds: 6090
+    triad: "POETICS"
+    still: "assets/trailer/tr-02.jpg"
+  - id: "TR-03"
+    beat: 3
+    timecode: "00:52 – 01:10"
+    start_seconds: 52
+    end_seconds: 70
+    duration_seconds: 18
+    title: "Nigeria, Biafra & 'HEAT AND SUNLIGHT' (Sundance Grand Prize 1988)"
+    super_text: "HEAT AND SUNLIGHT \u00b7 Sundance Grand Prize 1988"
+    quote: "\"...funny and looking funny. And don't nobody judge me. You make your way.\""
+    speaker: "Rob Nilsson (as Mel Hurley) & Consuelo Foust"
+    source_scene_id: "V1-10"
+    source_feature_timecode: "00:13:59 – 00:17:07"
+    source_feature_seconds: 839
+    triad: "EROTICS"
+    still: "assets/trailer/tr-03.jpg"
+  - id: "TR-04"
+    beat: 4
+    timecode: "01:10 – 01:30"
+    start_seconds: 70
+    end_seconds: 90
+    duration_seconds: 20
+    title: "Walking in the Mill Valley Rain \u2014 Emerson, Thoreau & Walt Whitman"
+    super_text: "Mill Valley, California"
+    quote: "\"You know, these big-box religions, they make no sense to me. The only 'ism' I ever found compelling is the transcendentalism of Emerson and Thoreau combined with Walt Whitman's more realist approach. Little less humility, please. And a bit more spirit.\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V1-24"
+    source_feature_timecode: "00:36:25"
+    source_feature_seconds: 2185
+    triad: "POETICS"
+    still: "assets/trailer/tr-04.jpg"
+  - id: "TR-05"
+    beat: 5
+    timecode: "01:30 – 01:42"
+    start_seconds: 90
+    end_seconds: 102
+    duration_seconds: 12
+    title: "Consuelo Foust & 'ART SHOULD PUT A GUN TO YOUR HEAD'"
+    super_text: "Nilsson directed and played the lead role opposite Consuelo Faust. \u00b7 \"ART SHOULD PUT A GUN TO YOUR HEAD.\""
+    quote: "[Explosive black-and-white apartment dance and confrontation between Mel (Rob Nilsson) and Carmen (Consuelo Foust) in Heat and Sunlight, stamped with red stencil manifesto.]"
+    speaker: "Rob Nilsson & Consuelo Foust"
+    source_scene_id: "V1-11"
+    source_feature_timecode: "00:14:53 – 00:17:07"
+    source_feature_seconds: 893
+    triad: "EROTICS"
+    still: "assets/trailer/tr-05.jpg"
+  - id: "TR-06"
+    beat: 6
+    timecode: "01:42 – 01:52"
+    start_seconds: 102
+    end_seconds: 112
+    duration_seconds: 10
+    title: "Multi-Art Lightboxes ('GAZA' & 'UKRAINE') & The Artist's Only Value"
+    super_text: "GAZA (7.5' x 3.5' \u2014 Nilsson/Petrov) \u00b7 UKRAINE (4' x 4' \u2014 Nilsson 2024)"
+    quote: "\"An artist is expected to go to the heights, the depths, the length, the breadth of his or her take on the world. That's the only value.\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V1-01"
+    source_feature_timecode: "00:03:22 & 01:26:42"
+    source_feature_seconds: 202
+    triad: "POLITICS"
+    still: "assets/trailer/tr-06.jpg"
+  - id: "TR-07"
+    beat: 7
+    timecode: "01:52 – 01:58"
+    start_seconds: 112
+    end_seconds: 118
+    duration_seconds: 6
+    title: "'NORTHERN LIGHTS' (1979 Cannes Cam\u00e9ra d'Or) & The Jazz Metaphor"
+    super_text: "NORTHERN LIGHTS (1979) \u00b7 Directors: Rob Nilsson & John Hanson"
+    quote: "\"Direct Action is to live in the moment, to prepare by living prior moments, and then for the actor to push forward with instinct and knowledge into the unknown. It's kind of a jazz metaphor.\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V1-17"
+    source_feature_timecode: "00:25:48"
+    source_feature_seconds: 1548
+    triad: "POLITICS"
+    still: "assets/trailer/tr-07.jpg"
+  - id: "TR-08"
+    beat: 8
+    timecode: "01:58 – 02:10"
+    start_seconds: 118
+    end_seconds: 130
+    duration_seconds: 12
+    title: "Tenderloin Action Group (1996\u20131999) & Tenderloin yGroup (1999\u20132009)"
+    super_text: "TENDERLOIN ACTION GROUP, SF South of Market (1996-1999) Created by Rand Crook, Ethan Sing, Rob Nilsson \u00b7 TENDERLOIN YGROUP, SF Tenderloin (1999-2009) Rob Nilsson, Mira Larkin, Faithful Fools Street Ministry"
+    quote: "[Multi-panel contact sheets of South of Market and Tenderloin street workshops dissolving into Rob conducting from the center of the circle.]"
+    speaker: "Rob Nilsson, Rand Crook, Ethan Sing, Mira Larkin"
+    source_scene_id: "V1-33"
+    source_feature_timecode: "00:53:08 – 01:05:16"
+    source_feature_seconds: 3188
+    triad: "POLITICS"
+    still: "assets/trailer/tr-08.jpg"
+  - id: "TR-09"
+    beat: 9
+    timecode: "02:10 – 02:28"
+    start_seconds: 130
+    end_seconds: 148
+    duration_seconds: 18
+    title: "'SINGING' (9@Night Series) & Citizen Cinema Workshop Circle"
+    super_text: "SINGING (9@NIGHT FILM SERIES) \u00b7 Sometimes players walk into a room \u00b7 Citizen Cinema Workshop \u00b7 ...and strong emotion!"
+    quote: "\"In the workshop, we do a guided relaxation, put players in a meditative state, and then we work from a circle. We do the acknowledgement exercise, which is eye contact player to player...\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V1-36"
+    source_feature_timecode: "01:05:16"
+    source_feature_seconds: 3916
+    triad: "POETICS"
+    still: "assets/trailer/tr-09.jpg"
+  - id: "TR-10"
+    beat: 10
+    timecode: "02:28 – 02:40"
+    start_seconds: 148
+    end_seconds: 160
+    duration_seconds: 12
+    title: "Faces of the Tenderloin yGroup & 'SCHEME C6'"
+    super_text: "Teddy Weiler \u00b7 Brette McCabe \u00b7 Michael Disend \u00b7 Nikki & Irit Levi \u00b7 DAVID FINE as Sadowski (SCHEME C6) \u00b7 Nilsson's Direct Action method began in workshops for homeless, inner-city residents and local actors, in San Francisco's Tenderloin district."
+    quote: "[Split-screen portraits of Tenderloin yGroup actors in raw, unscripted emotional breakthroughs across the 9@Night cycle.]"
+    speaker: "Tenderloin yGroup Ensemble"
+    source_scene_id: "V1-37"
+    source_feature_timecode: "00:58:56 – 01:05:16"
+    source_feature_seconds: 3698
+    triad: "EROTICS"
+    still: "assets/trailer/tr-10.jpg"
+  - id: "TR-11"
+    beat: 11
+    timecode: "02:40 – 02:46"
+    start_seconds: 160
+    end_seconds: 166
+    duration_seconds: 6
+    title: "Direct Action World Cinema (2000\u20132016) \u2014 'Winter Oranges' (Japan)"
+    super_text: "Direct Action feature films were also produced in Nevada, Kansas City, Japan, Italy, South Africa, Jordan and Mexico (2000-2016)"
+    quote: "[Explosive sink-smashing improvisation from Winter Oranges (Studio Malaparte, Japan, 2000).]"
+    speaker: "Studio Malaparte (Japan)"
+    source_scene_id: "V2-56"
+    source_feature_timecode: "02:45:03"
+    source_feature_seconds: 9903
+    triad: "POETICS"
+    still: "assets/trailer/tr-11.jpg"
+  - id: "TR-12"
+    beat: 12
+    timecode: "02:46 – 03:00"
+    start_seconds: 166
+    end_seconds: 180
+    duration_seconds: 14
+    title: "'NOMAD TRILOGY: An American Epic Journey' (Arid Cut, Center Divide, Faultline)"
+    super_text: "NOMAD TRILOGY: AN AMERICAN EPIC JOURNEY \u00b7 Young lovers on a motorcycle look for a lost father... \u00b7 ...and get lost in a burnt out forest. \u00b7 They try to survive in a land of forest fires and drought."
+    quote: "[Stark black-and-white widescreen cinematography by Zhan Petrov: young lovers riding a motorcycle across high desert highways and scorched California/Nevada forests.]"
+    speaker: "Nomad Trilogy Ensemble (Shot & Edited by Zhan Petrov)"
+    source_scene_id: "V2-12"
+    source_feature_timecode: "01:45:45 – 01:52:11"
+    source_feature_seconds: 6345
+    triad: "POETICS"
+    still: "assets/trailer/tr-12.jpg"
+  - id: "TR-13"
+    beat: 13
+    timecode: "03:00 – 03:13"
+    start_seconds: 180
+    end_seconds: 193
+    duration_seconds: 13
+    title: "Rusty Murphy & The Direct Action Ensemble Mosaic"
+    super_text: "RUSTY MURPHY renowned ballet dancer \u00b7 Featured in Heat and Sunlight & Nomad Trilogy"
+    quote: "\"First, it reminded me of when I first came into the workshops. It was like a group of people that were already in sync to how to get into their emotions and then be comfortable with letting those out.\""
+    speaker: "Russell 'Rusty' Murphy"
+    source_scene_id: "V2-20"
+    source_feature_timecode: "02:00:36"
+    source_feature_seconds: 7236
+    triad: "EROTICS"
+    still: "assets/trailer/tr-13.jpg"
+  - id: "TR-14"
+    beat: 14
+    timecode: "03:13 – 03:40"
+    start_seconds: 193
+    end_seconds: 220
+    duration_seconds: 27
+    title: "Paintings ('Oedipus & Jocasta', 'Dance', 'Tribal', 'Religion') & Paradox"
+    super_text: "OEDIPUS & JOCASTA (Nilsson 1969, Acrylic 3'x4') \u00b7 DANCE (Nilsson 1999, Acrylic 9'x7') \u00b7 TRIBAL (Nilsson 1997, Acrylic 9'x7') \u00b7 RELIGION (Nilsson 1969, Pencil on paper)"
+    quote: "\"Now, what about this phrase 'the way things seem to be'? In my view, wisdom begins when we encounter paradox and contradiction. And this is the realm of the arts, where easy answers, slogans, and religious zealotry have no place. The big corporate religions have misled us into a paradox where the everyday people get to love and be just, and all the money and power go to the ruling classes.\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V1-41"
+    source_feature_timecode: "01:17:55 & 03:22:17"
+    source_feature_seconds: 4675
+    triad: "POLITICS"
+    still: "assets/trailer/tr-14.jpg"
+  - id: "TR-15"
+    beat: 15
+    timecode: "03:40 – 04:05"
+    start_seconds: 220
+    end_seconds: 245
+    duration_seconds: 25
+    title: "Shipwreck on Purpose & The Only Lifeboats ('Art and Human Kindness')"
+    super_text: "Chiaroscuro Monologue & Bay Shoreline Walk"
+    quote: "\"I hate the Trump gang of grifters and bagmen. The ones who lie and teach us to like it. But that's politics. And politics is, as Thomas Paine said, a tragic necessity. Today, a growing shipwreck on purpose. And where are the lifeboats? Art and human kindness are the only lifeboats I know.\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V2-68"
+    source_feature_timecode: "03:09:05 – 03:22:17"
+    source_feature_seconds: 12137
+    triad: "POLITICS"
+    still: "assets/trailer/tr-15.jpg"
+  - id: "TR-16"
+    beat: 16
+    timecode: "04:05 – 04:22"
+    start_seconds: 245
+    end_seconds: 262
+    duration_seconds: 17
+    title: "The Horn on the Park Bench & Official Poster Dissolve"
+    super_text: "THE WAY THINGS SEEM TO BE \u00b7 Directed by Zhan Petrov \u00b7 Produced by Rob Nilsson"
+    quote: "\"And that's the way things seem to be to me right now.\""
+    speaker: "Rob Nilsson"
+    source_scene_id: "V2-74"
+    source_feature_timecode: "03:22:17"
+    source_feature_seconds: 12137
+    triad: "POETICS"
+    still: "assets/trailer/tr-16.jpg"
+  - id: "TR-17"
+    beat: 17
+    timecode: "04:22 – 04:33"
+    start_seconds: 262
+    end_seconds: 273
+    duration_seconds: 11
+    title: "ROB NILSSON ART FORMS \u2014 Tunnel Projection Launch Montage"
+    super_text: "MAY 1, 2025 \u00b7 FOR THE FIRST TIME... \u00b7 ALL OF NILSSON'S WORK... \u00b7 POETRY, PROSE, PAINTINGS... \u00b7 45 DRAMATIC FEATURE FILMS... \u00b7 AVAILABLE ONLINE: ROB NILSSON ART FORMS"
+    quote: "[High-speed Neo-Surrealist tunnel projection of Rob Nilsson's films, paintings, and poetry hurtling toward the viewer.]"
+    speaker: "Zhan Petrov (Visual Essay Montage)"
+    source_scene_id: "V2-68"
+    source_feature_timecode: "03:09:05"
+    source_feature_seconds: 11345
+    triad: "POETICS"
+    still: "assets/trailer/tr-17.jpg"
+  - id: "TR-18"
+    beat: 18
+    timecode: "04:33 – 04:42"
+    start_seconds: 273
+    end_seconds: 282
+    duration_seconds: 9
+    title: "End Slate \u2014 'TO VIEW AND PURCHASE: www.robnilssonartforms.com'"
+    super_text: "TO VIEW AND PURCHASE: www.robnilssonartforms.com"
+    quote: "[Final white-on-black distribution card.]"
+    speaker: "End Slate"
+    source_scene_id: "V2-74"
+    source_feature_timecode: "03:44:08"
+    source_feature_seconds: 13448
+    triad: "POETICS"
+    still: "assets/trailer/tr-18.jpg"

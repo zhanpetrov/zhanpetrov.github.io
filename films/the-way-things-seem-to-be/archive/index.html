@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>THE WAY THINGS SEEM TO BE (2025/2026) — Directed by Zhan Petrov | Interactive Film Archive & Format Matrix</title>
+  <script>
+    (function () {
+      var mode;
+      try { mode = localStorage.getItem("twtstb_theme"); } catch (_) {}
+      if (mode !== "light" && mode !== "dark" && mode !== "contrast") {
+        mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", mode);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/main.css?v=20261023-tmdb" />
+  <link rel="stylesheet" href="styles/apple.css?v=20261023-tmdb" />
+</head>
+<body>
+  <a href="#screening-room" class="skip-link">Skip to 4K Screening Room &amp; Main Content</a>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ROB NILSSON 2026 CREDO RIBBON -->
+  <div class="credo-ribbon" role="region" aria-label="Rob Nilsson 2026 Credo">
+    <div class="credo-title">MY CREDO, 2026 · ROB NILSSON &amp; ZHAN PETROV</div>
+    <div class="credo-pills">
+      <span class="credo-pill">CONSCIENTIOUS OBJECTION TO ALL WARS</span>
+      <span class="credo-sep">·</span>
+      <span class="credo-pill">KINDNESS IN DEED</span>
+      <span class="credo-sep">·</span>
+      <span class="credo-pill">HONESTY IN WORD</span>
+      <span class="credo-sep">·</span>
+      <span class="credo-pill">WILDNESS IN LOVE</span>
+      <span class="credo-sep">·</span>
+      <span class="credo-pill">FULL DISCLOSURE IN ART!</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION & UNIVERSAL UTILITY BAR -->
+  <header class="top-nav" id="top-nav" role="banner">
+    <div class="top-nav-bar">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">4K</div>
+        <div>
+          <div class="brand-title">THE WAY THINGS SEEM TO BE</div>
+          <div class="brand-sub">Directed by Zhan Petrov · Produced by Rob Nilsson · Skywalker Sound Mix by Al Nelson</div>
+        </div>
+      </div>
+
+      <!-- Universal Utility & Accessibility Action Cluster -->
+      <div class="utility-cluster" role="toolbar" aria-label="Universal Search, Press Kit, Saved Reel, and Accessibility Tools">
+        <button class="utility-btn primary-search" onclick="window.openCommandPalette()" title="Search all 125 Scenes, 70 People (TMDB/IMDb/Wiki), 29 Films &amp; 27 Videos (Shortcut: ⌘K or /)">
+          <span>🔍 Search</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+        <button class="utility-btn util-extra" onclick="window.openSavedReelModal()" title="View your bookmarked scenes, people &amp; films and export a custom study reel">
+          <span>⭐ Saved</span>
+          <span class="saved-pill" id="saved-count-badge">0</span>
+        </button>
+        <button class="utility-btn util-extra" onclick="window.openEpkModal()" title="Open Festival Programmer &amp; Distributor EPK, Copyable Synopses, DCP Technical Sheet &amp; Data Exports">
+          <span>📋 Press / EPK</span>
+        </button>
+        <button class="utility-btn util-extra a11y-trigger" id="a11y-toggle-btn" aria-expanded="false" aria-controls="a11y-bar" onclick="window.toggleA11yBar()" title="Universal Accessibility: Daylight/AAA High-Contrast Themes, Font Size, Dyslexia Spacing &amp; Audio Reader">
+          <span>♿ Access</span>
+        </button>
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation Menu" onclick="window.toggleMobileMenu()">
+          <span id="mobile-menu-icon">☰</span> <span class="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Universal Accessibility & Reading Studio Bar -->
+    <div class="a11y-bar" id="a11y-bar" role="region" aria-label="Accessibility and Reading Preferences">
+      <div class="a11y-group">
+        <span class="a11y-label">VISUAL THEME:</span>
+        <button class="filter-chip active" data-theme-set="dark" onclick="window.setPlatformTheme('dark')">🌙 Cinema Dark</button>
+        <button class="filter-chip" data-theme-set="light" onclick="window.setPlatformTheme('light')">☀️ Archival Daylight</button>
+        <button class="filter-chip" data-theme-set="contrast" onclick="window.setPlatformTheme('contrast')">👁️ WCAG AAA Contrast</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">TEXT SIZE:</span>
+        <button class="filter-chip active" data-font-set="100" onclick="window.setFontScale(100)">A (100%)</button>
+        <button class="filter-chip" data-font-set="115" onclick="window.setFontScale(115)">A+ (115%)</button>
+        <button class="filter-chip" data-font-set="130" onclick="window.setFontScale(130)">A++ (130%)</button>
+        <button class="filter-chip" id="dyslexia-toggle-btn" onclick="window.toggleDyslexiaSpacing()">📖 Wide Reading Spacing</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">AUDIO NARRATOR:</span>
+        <button class="filter-chip" id="continuous-audio-btn" onclick="window.toggleContinuousAudio()">🔊 Read Active Pathway / Scenes</button>
+        <button class="filter-chip" onclick="window.stopAllSpeech()">⏹ Stop Voice</button>
+        <span class="a11y-label" style="margin-left:0.35rem;">KEYS: <kbd class="kbd-hint">⌘K</kbd> Search · <kbd class="kbd-hint">←</kbd><kbd class="kbd-hint">→</kbd> Prev/Next Scene · <kbd class="kbd-hint">Esc</kbd> Close</span>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="nav-links" aria-label="Primary Sections">
+      <a class="nav-link active" href="#screening-room" onclick="window.closeMobileMenu()">▶ Watch</a>
+      <a class="nav-link" href="#scene-index" onclick="window.closeMobileMenu()">🗂️ Scenes</a>
+      <a class="nav-link" href="#trailer-index" onclick="window.closeMobileMenu()">🎞️ Trailer</a>
+      <a class="nav-link" href="#imdb-wiki-encyclopedia" onclick="window.setEncyclopediaTab('people'); window.closeMobileMenu()">👥 People</a>
+      <a class="nav-link" href="#imdb-wiki-encyclopedia" onclick="window.setEncyclopediaTab('films'); window.closeMobileMenu()">🎬 Films</a>
+      <a class="nav-link" href="#press-letters" onclick="window.closeMobileMenu()">📸 Press &amp; photos</a>
+      <a class="nav-link" href="#for-distributors" onclick="window.closeMobileMenu()">🎛️ For distributors</a>
+      <a class="nav-link nav-extra" href="#" onclick="event.preventDefault(); window.closeMobileMenu(); window.openSavedReelModal()">⭐ Saved</a>
+      <a class="nav-link nav-extra" href="#" onclick="event.preventDefault(); window.closeMobileMenu(); window.openEpkModal()">📋 Press kit</a>
+      <a class="nav-link nav-extra" href="#" onclick="event.preventDefault(); window.closeMobileMenu(); window.toggleA11yBar()">♿ Display &amp; text size</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION (APPLE TV+ FEATURE SHOWCASE) -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">
+        <span>A documentary in two volumes · 3 hr 44 min · 4K · 5.1 sound</span>
+      </div>
+      <h1 class="hero-title">The Way Things Seem To Be</h1>
+      <div class="hero-subtitle">A film by Zhan Petrov about the filmmaker Rob Nilsson and his Direct Action cinema</div>
+      <p class="hero-lead">
+        Filmed over two years across hundreds of conversations and 200 terabytes of archival material, Ukrainian director <strong>Zhan Petrov</strong>’s landmark feature enters the creative universe of <strong>Rob Nilsson</strong>—the first American filmmaker to win both the <strong>Cannes Caméra d’Or</strong> (<em>Northern Lights</em>) and the <strong>Sundance Grand Jury Prize</strong> (<em>Heat and Sunlight</em>), joined by <strong>Mstyslav Chernov</strong>, <strong>Stacy Keach</strong>, <strong>John Cale</strong>, <strong>Brian Eno</strong>, <strong>Bruce Dern</strong>, <strong>Pam Grier</strong>, <strong>Ron Perlman</strong>, and <strong>Al Nelson</strong>.
+      </p>
+      <blockquote class="hero-quote-box">
+        “The way things seem to be—you notice I said <em>seem</em>, because I’m an imperfect seeker… Politics is, as Thomas Paine said, a tragic necessity. Today, a growing shipwreck on purpose. And where are the lifeboats? Art and human kindness are the only lifeboats I know.”
+        <cite>— Rob Nilsson to Director Zhan Petrov · Volume II (03:22:17)</cite>
+      </blockquote>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#screening-room" onclick="window.seekScreeningRoom('izrzYdDsYCs', 0, 'V1-01', true)">
+          ▶ Watch the trailer (4:42)
+        </a>
+        <a class="btn" href="#screening-room" onclick="window.seekScreeningRoom('jK8zvI0yxd0', 0, 'V2-01', true)">
+          ▶ Watch Volume II (2 hr)
+        </a>
+      </div>
+      <div class="hero-links" style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin:0 0 1.25rem;">
+        <span style="font-size:0.8rem;color:var(--text-secondary);">Links:</span>
+        <a class="tmdb-badge" href="https://www.themoviedb.org/movie/1652188-the-way-things-seem-to-be" target="_blank" rel="noopener">TMDB · 1652188 ↗</a>
+        <a class="imdb-badge" href="https://www.imdb.com/title/tt15499944/" target="_blank" rel="noopener">IMDb · tt15499944 ↗</a>
+        <a class="tmdb-badge" href="https://www.themoviedb.org/person/3264580-zhan-petrov" target="_blank" rel="noopener">Zhan Petrov · TMDB ↗</a>
+        <a class="imdb-badge" href="https://www.imdb.com/name/nm12665407/" target="_blank" rel="noopener">Zhan Petrov · IMDb ↗</a>
+        <a class="tmdb-badge" href="https://www.themoviedb.org/person/148912-rob-nilsson" target="_blank" rel="noopener">Rob Nilsson · TMDB ↗</a>
+        <a class="imdb-badge" href="https://www.imdb.com/name/nm0632300/" target="_blank" rel="noopener">Rob Nilsson · IMDb ↗</a>
+        <a class="tmdb-badge" href="https://www.themoviedb.org/person/1378828-al-nelson" target="_blank" rel="noopener">Al Nelson · TMDB ↗</a>
+        <a class="imdb-badge" href="https://www.imdb.com/name/nm0625131/" target="_blank" rel="noopener">Al Nelson · Skywalker Sound ↗</a>
+        <a class="wiki-badge" href="https://en.wikipedia.org/wiki/Rob_Nilsson" target="_blank" rel="noopener">Wikipedia ↗</a>
+      </div>
+      <div class="explore-label">What’s on this site</div>
+      <div class="hero-stats explore-grid">
+        <a class="stat-card" href="#screening-room">
+          <div class="stat-val">▶ Watch</div>
+          <div class="stat-lbl">Trailer, Volume II and the full 3 hr 44 min film</div>
+        </a>
+        <a class="stat-card" href="#scene-index">
+          <div class="stat-val">🗂️ 125 scenes</div>
+          <div class="stat-lbl">Jump to any moment by timecode</div>
+        </a>
+        <a class="stat-card" href="#imdb-wiki-encyclopedia" onclick="window.setEncyclopediaTab('people')">
+          <div class="stat-val">👥 70 people</div>
+          <div class="stat-lbl">Everyone in the film, with IMDb and Wikipedia</div>
+        </a>
+        <a class="stat-card" href="#press-letters">
+          <div class="stat-val">📸 Press</div>
+          <div class="stat-lbl">Production photos</div>
+        </a>
+        <a class="stat-card" href="#for-distributors">
+          <div class="stat-val">🎛️ Distributors</div>
+          <div class="stat-lbl">DCP, masters, Skywalker sound stems, all 27 videos</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-poster-frame">
+      <img src="assets/poster/poster-main.jpg" alt="THE WAY THINGS SEEM TO BE Official Poster" onclick="window.openLightbox('assets/poster/poster-main.jpg', 'Official Theatrical Poster — THE WAY THINGS SEEM TO BE (Directed by Zhan Petrov)')" style="cursor:zoom-in;" />
+      <div class="poster-caption">
+        <span>Official Theatrical Poster</span>
+        <a href="https://www.youtube.com/playlist?list=PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew" target="_blank" rel="noopener" style="color:var(--accent-blue);text-decoration:none;">YouTube 4K Playlist ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · SYNCHRONIZED 4K SCREENING ROOM -->
+  <section class="section-container" id="screening-room">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Watch</div>
+        <h2 class="section-title">Watch the film</h2>
+        <p class="section-desc">
+          Stream the <strong>Official 4K Trailer (04:42)</strong>, <strong>Volume II Standalone Feature (2 Hours, 4K)</strong>, <strong>Zhan Petrov’s Director’s Statement</strong>, and <strong>Porcelain War Dialogue</strong> directly inside the player below, or launch the <strong>Full 224-Minute 4K Master</strong> &amp; <strong>Volume I</strong> on YouTube 4K and Google Drive.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stream Switcher -->
+    <div class="stream-switcher" id="stream-switcher"></div>
+
+    <!-- Player + Live Scene Inspector -->
+    <div class="screening-grid">
+      <div>
+        <div class="player-wrapper" id="player-wrapper">
+          <div class="video-aspect">
+            <iframe
+              id="yt-iframe"
+              src="https://www.youtube.com/embed/izrzYdDsYCs?rel=0&modestbranding=1&playsinline=1"
+              title="THE WAY THINGS SEEM TO BE — 4K Screening Room"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <div class="scene-stage-overlay" id="scene-stage-overlay"></div>
+          </div>
+          <div class="player-hud-bar">
+            <span id="player-hud-status" style="color:var(--accent-blue);">Now Playing: Official 4K Trailer · Ready for Instant Playback</span>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+              <a class="btn-sm primary" href="https://www.youtube.com/watch?v=y7BMH_AeiNA&list=PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew" target="_blank" rel="noopener">
+                ▶ Full 4K Film on YouTube ↗
+              </a>
+              <button class="btn-sm" id="mini-player-toggle-btn" onclick="window.toggleMiniPlayer()" title="Dock video player in corner while scrolling">
+                📌 Mini-Player
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 224-Minute Visual Timeline Ribbon -->
+        <div class="timeline-ribbon-wrap">
+          <div class="timeline-ribbon-header">
+            <span><strong>224-Minute Interactive Scene Timeline</strong> · Tap any bar to inspect or play that scene</span>
+            <span>
+              <span style="color:var(--accent-gold);">● Poetics</span> ·
+              <span style="color:var(--accent-crimson);">● Politics</span> ·
+              <span style="color:var(--accent-cyan);">● Erotics</span> ·
+              <span style="color:var(--text-primary);">| Intermission (01:41:26)</span>
+            </span>
+          </div>
+          <div class="timeline-track" id="timeline-track"></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;">
+            <span>00:00:00 · Vol. I Opening</span>
+            <span>00:45:00 · Signal 7 &amp; 9@Night</span>
+            <span style="color:var(--accent-crimson);font-weight:700;">01:41:26 · Intermission</span>
+            <span>02:30:00 · Vol. II World Cinema</span>
+            <span>03:44:08 · Epilogue &amp; Credits</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Scene Inspector -->
+      <aside class="live-inspector" id="live-inspector"></aside>
+    </div>
+  </section>
+
+  <!-- CURATED GUIDED PATHWAYS -->
+  <section class="section-container pathways-strip-section" id="guided-pathways" aria-label="Curated Guided Pathways">
+    <div class="section-header" style="margin-bottom:0.65rem;">
+      <div>
+        <div class="section-kicker">Guided tours</div>
+        <h2 class="section-title" style="font-size:1.55rem;">Follow one theme through the film</h2>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button class="btn-sm" id="reset-pathway-btn" style="display:none;" onclick="window.selectGuidedPathway('ALL')">
+          ✕ Show All 125 Scenes
+        </button>
+      </div>
+    </div>
+    <div class="pathways-grid" id="pathways-grid"></div>
+    <div class="active-pathway-banner" id="active-pathway-banner" style="display:none;"></div>
+  </section>
+
+  <!-- 04 · 125-SCENE DEEP DIVE NAVIGATOR -->
+  <section class="section-container" id="scene-index">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Scenes</div>
+        <h2 class="section-title">Every scene, with its timecode</h2>
+        <p class="section-desc">
+          Aligned with the <em>Staff for Nerds</em> HTML/PDF indexes and raw timecode transcripts from Google Drive. Filter by Volume, Dialectical Triad (<strong>POETICS · POLITICS · EROTICS</strong>), Direct Action Emotional Vector (<strong>NEED · WANT · HATE · LOVE</strong>), Collaborator (38 voices), or Featured Film (22 works), and click any scene to jump directly to its exact second in the 4K Full Feature or Standalone Volume I / II.
+        </p>
+      </div>
+      <div id="scenes-count-label" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-gold);font-weight:600;"></div>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="filter-toolbar">
+      <div class="filter-row">
+        <div class="chip-group">
+          <span class="chip-label">VOLUME:</span>
+          <button class="filter-chip active" data-vol-filter="ALL">All Volumes (125)</button>
+          <button class="filter-chip" data-vol-filter="1">Volume I (51 Units · 56 Plates)</button>
+          <button class="filter-chip" data-vol-filter="2">Volume II (74 Units · 88 Plates)</button>
+        </div>
+
+        <div class="chip-group">
+          <span class="chip-label">TRIAD:</span>
+          <button class="filter-chip active" data-triad-filter="ALL">All Pillars</button>
+          <button class="filter-chip" data-triad-filter="POETICS">Poetics</button>
+          <button class="filter-chip" data-triad-filter="POLITICS">Politics</button>
+          <button class="filter-chip" data-triad-filter="EROTICS">Erotics</button>
+        </div>
+
+        <div class="chip-group">
+          <span class="chip-label">VECTOR:</span>
+          <button class="filter-chip active" data-emotion-filter="ALL">All</button>
+          <button class="filter-chip" data-emotion-filter="NEED">Need</button>
+          <button class="filter-chip" data-emotion-filter="WANT">Want</button>
+          <button class="filter-chip" data-emotion-filter="HATE">Hate</button>
+          <button class="filter-chip" data-emotion-filter="LOVE">Love</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-inputs" style="justify-content:flex-start;">
+          <input
+            type="search"
+            id="scene-search-input"
+            class="input-search"
+            style="flex:1;min-width:260px;"
+            placeholder="Search transcripts, quotes, timecodes, poems, cities, or names (e.g. 'Cassavetes', 'Mariupol', 'Skywalker', 'Dipsea', 'Chalk')..."
+          />
+          <select id="collab-select" class="select-filter"></select>
+          <select id="film-select" class="select-filter"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenes Grid -->
+    <div class="scenes-grid" id="scenes-grid"></div>
+  </section>
+
+  <!-- 05 · INTERACTIVE FILM TRAILER INDEX & FILM-AS-CODE EDL STUDIO -->
+  <section class="section-container" id="trailer-index">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Trailer</div>
+        <h2 class="section-title">The trailer, beat by beat</h2>
+        <p class="section-desc">
+          Every beat of <strong>Zhan Petrov</strong>’s official 4-minute-42-second trailer (<a href="https://www.youtube.com/watch?v=izrzYdDsYCs&list=PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew" target="_blank" rel="noopener" style="color:var(--accent-gold);">YouTube `izrzYdDsYCs`</a> · Drive ProRes 422 HQ `6.41 GB` · RNAF Branded `952.54 MB` · Theatrical/Web `846.20 MB`) is indexed below with its on-screen typography, spoken quote, and exact source timecode in Volume I &amp; Volume II. Toggle beats to compile and export a live <strong>Film-as-Code YAML</strong> or <strong>CMX 3600 Non-Drop Frame `.EDL`</strong>.
+        </p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="window.seekScreeningRoom('izrzYdDsYCs', 0, null, true)">
+          ▶ Play Full 4:42 Trailer in Screening Room
+        </button>
+      </div>
+    </div>
+
+    <!-- 18 Trailer Beat Cards -->
+    <div class="trailer-grid" id="trailer-beats-grid"></div>
+
+    <!-- Interactive Film-as-Code YAML / CMX 3600 EDL Compiler -->
+    <div class="edl-console">
+      <div class="edl-console-header">
+        <div>
+          <strong style="color:var(--accent-gold);">FILM-AS-CODE TRAILER COMPILER</strong> ·
+          <span id="edl-summary-stat" style="color:var(--text-secondary);"></span>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn-sm" onclick="window.setEdlFormat('yaml')">YAML Spec (`trailer-index.yaml`)</button>
+          <button class="btn-sm" onclick="window.setEdlFormat('edl')">CMX 3600 EDL (`trailer.edl`)</button>
+          <button class="btn-sm primary" onclick="window.downloadEdlFile()">⬇ Download Compiled File</button>
+        </div>
+      </div>
+      <pre class="edl-code-pre" id="edl-code-pre"></pre>
+    </div>
+  </section>
+
+  <!-- 02 · CAST, CREW, COLLABORATOR & FILMOGRAPHY DIRECTORY (TMDB · IMDb · WIKIPEDIA · SOCIALS · EMAILS) -->
+  <section class="section-container" id="imdb-wiki-encyclopedia">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">People &amp; films</div>
+        <h2 class="section-title">The 70 people in the film, and 29 films</h2>
+        <p class="section-desc">
+          Explore verified 4:5 portraits, TMDB, IMDb &amp; Wikipedia profiles, social media accounts (Instagram, Facebook, X, LinkedIn, YouTube, Substack) for everyone featured in <em>The Way Things Seem To Be</em>.
+        </p>
+      </div>
+      <div class="segmented-tab-cluster" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-gold" id="enc-tab-people" onclick="window.setEncyclopediaTab('people')">
+          👥 People, TMDB &amp; Socials (70)
+        </button>
+        <button class="btn" id="enc-tab-films" onclick="window.setEncyclopediaTab('films')">
+          🎬 Official Film Posters, TMDB &amp; Credits (29)
+        </button>
+      </div>
+    </div>
+
+    <!-- Facebook / Instagram Stories-Style Quick-Jump Avatar Bar -->
+    <div class="stories-strip-wrap" id="people-stories-wrap" aria-label="Quick-Jump Cast and Crew Stories Strip">
+      <div class="stories-strip-header">
+        <span><strong>👥 Cast &amp; Crew Quick-Jump</strong> · Tap any portrait to open their full profile, TMDB/IMDb/Wiki links, socials &amp; email</span>
+        <span id="stories-strip-stat" style="color:var(--accent-blue);font-weight:600;">70 Verified 4:5 Portraits · TMDB + IMDb + Wiki</span>
+      </div>
+      <div class="stories-strip" id="people-stories-strip" role="list"></div>
+    </div>
+
+    <!-- Encyclopedia Filter Bar -->
+    <div class="filter-toolbar" id="people-filter-toolbar">
+      <div class="filter-row">
+        <div class="chip-group" id="people-cat-chips">
+          <span class="chip-label">ROLE TIER:</span>
+          <button class="filter-chip active" data-person-cat="ALL">All People (70)</button>
+          <button class="filter-chip" data-person-cat="Core Documentary Team">Core Documentary Team</button>
+          <button class="filter-chip" data-person-cat="Icons & Acclaimed Directors">Icons &amp; Acclaimed Directors</button>
+          <button class="filter-chip" data-person-cat="Direct Action Ensemble">Direct Action Ensemble</button>
+          <button class="filter-chip" data-person-cat="Producers, DPs & Crew">Producers, DPs &amp; Crew</button>
+          <button class="filter-chip" data-person-cat="Historical & Family">Historical &amp; Family</button>
+          <button class="filter-chip" data-person-cat="HAS_CONTACT">🔗 Has socials</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-inputs" style="justify-content:flex-start;width:100%;">
+          <input
+            type="search"
+            id="person-search-input"
+            class="input-search"
+            style="flex:1;min-width:260px;"
+            placeholder="Search by name, email, Instagram/social handle, film credit, role, or TMDB/IMDb ID (e.g. 'Zhan Petrov', 'Chernov', 'Al Nelson', 'Keach', 'Dern', 'Cale')..."
+          />
+          <span id="people-count-label" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--accent-gold);font-weight:600;align-self:center;"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- People / Films Grid Container -->
+    <div class="people-grid" id="encyclopedia-grid"></div>
+  </section>
+
+  <!-- 08 · COLLABORATOR LETTERS & ARCHIVAL GALLERY -->
+  <section class="section-container" id="press-letters">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Press &amp; photos</div>
+        <h2 class="section-title">Production photos</h2>
+        <p class="section-desc">
+          Archival photographs from Skywalker Sound, the 62nd New York Film Festival (Lincoln Center), and on-location production across California, Nevada, and Wisconsin.
+        </p>
+      </div>
+    </div>
+
+    
+
+    <div class="section-kicker" style="margin-bottom:0.75rem;">Production photos · tap any photo to enlarge</div>
+    <div class="stills-masonry">
+      <div class="still-item" onclick="window.openLightbox('assets/stills/zhan-petrov-director.jpg', 'Zhan Petrov — Director, Editor & Cinematographer of THE WAY THINGS SEEM TO BE')">
+        <img src="assets/stills/zhan-petrov-director.jpg" alt="Zhan Petrov Director" loading="lazy" />
+        <div class="still-caption">Zhan Petrov — Director &amp; Editor</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/nyff62-zhan-rob.jpg', 'Zhan Petrov and Rob Nilsson at the 62nd New York Film Festival (NYFF62, Lincoln Center)')">
+        <img src="assets/stills/nyff62-zhan-rob.jpg" alt="NYFF62 Zhan Petrov and Rob Nilsson" loading="lazy" />
+        <div class="still-caption">NYFF62 Lincoln Center — Zhan Petrov &amp; Rob Nilsson</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/skywalker-sound-final-mix.jpg', 'Final Mixing Session for THE WAY THINGS SEEM TO BE at Skywalker Sound with Al Nelson')">
+        <img src="assets/stills/skywalker-sound-final-mix.jpg" alt="Skywalker Sound Final Mix" loading="lazy" />
+        <div class="still-caption">Final Mixing Session at Skywalker Sound</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/filming-al-nelson-rob-ilya.jpg', 'Filming THE WAY THINGS SEEM TO BE — Al Nelson, Rob Nilsson & Ilya Fomin')">
+        <img src="assets/stills/filming-al-nelson-rob-ilya.jpg" alt="Al Nelson Rob Nilsson Ilya Fomin" loading="lazy" />
+        <div class="still-caption">Filming Scene — Al Nelson, Rob Nilsson &amp; Ilya Fomin</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/rob-nilsson-self-portrait-1968.jpg', 'Rob Nilsson — 1968 Self-Portrait (Opening Manifesto of Volume I, 00:03:22)')">
+        <img src="assets/stills/rob-nilsson-self-portrait-1968.jpg" alt="Rob Nilsson 1968 Self Portrait" loading="lazy" />
+        <div class="still-caption">Rob Nilsson — 1968 Self-Portrait (00:03:22)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/rob-directing-on-the-edge.jpg', 'Rob Nilsson Directing On the Edge (1986) on the Dipsea / Cielo-Sea Trail')">
+        <img src="assets/stills/rob-directing-on-the-edge.jpg" alt="Rob Directing On the Edge" loading="lazy" />
+        <div class="still-caption">Directing On the Edge (1986, Volume I · 01:30:02)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/northern-lights-1979.jpg', 'Northern Lights (1979) — Winner of the Caméra d’Or at the Cannes Film Festival')">
+        <img src="assets/stills/northern-lights-1979.jpg" alt="Northern Lights 1979" loading="lazy" />
+        <div class="still-caption">Northern Lights (1979 Cannes Caméra d’Or · 00:25:48)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/rob-tenderloin-ygroup.jpg', 'Rob Nilsson and the Tenderloin yGroup Workshop in San Francisco')">
+        <img src="assets/stills/rob-tenderloin-ygroup.jpg" alt="Rob and Tenderloin yGroup" loading="lazy" />
+        <div class="still-caption">Rob Nilsson &amp; The Tenderloin yGroup (01:05:16)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/david-schickele-okunrin-meta.jpg', 'David Schickele (1937–1999) — “Okunrin Meta” (Volume I · 01:18:54)')">
+        <img src="assets/stills/david-schickele-okunrin-meta.jpg" alt="David Schickele Okunrin Meta" loading="lazy" />
+        <div class="still-caption">David Schickele — “Okunrin Meta” (01:18:54)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/rob-stinson-beach-2024.jpg', 'Rob Nilsson Revisits Stinson Beach in 2024 — Site of the Final Scene of On the Edge')">
+        <img src="assets/stills/rob-stinson-beach-2024.jpg" alt="Rob at Stinson Beach 2024" loading="lazy" />
+        <div class="still-caption">Stinson Beach 2024 — On the Edge Finale Site (01:41:26)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/rob-horn-player.jpg', 'Rob Nilsson Mastering the Horn by the Bay (Volume II Finale · 03:22:17)')">
+        <img src="assets/stills/rob-horn-player.jpg" alt="Rob Nilsson Horn Player" loading="lazy" />
+        <div class="still-caption">Rob Nilsson with His Horn by the Bay (03:22:17)</div>
+      </div>
+      <div class="still-item" onclick="window.openLightbox('assets/stills/poster-love-funeral.jpg', 'LOVE FUNERAL (2021) — Directed by Zhan Petrov (76-Minute Continuous 4-Camera Single Take)')">
+        <img src="assets/stills/poster-love-funeral.jpg" alt="Love Funeral Poster" loading="lazy" />
+        <div class="still-caption">Love Funeral (2021) — Directed by Zhan Petrov</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · 9@NIGHT FILM CYCLE DIRECT STREAMING VAULT -->
+  <section class="section-container" id="nine-at-night">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Rob Nilsson’s films</div>
+        <h2 class="section-title">The <em>9@Night</em> films (2000–2009)</h2>
+        <p class="section-desc">
+          Created in San Francisco’s Tenderloin and South of Market neighborhoods with homeless residents, inner-city poets, and local actors—recipient of the <strong>San Francisco Film Critics Circle Marlon Riggs Award</strong> and exhibited as a 9-screen simultaneous video temple at Meets the Eye Studios. Stream all 9 features directly via YouTube or Google Drive.
+        </p>
+      </div>
+    </div>
+    <div class="hero-stats" id="nine-at-night-grid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));"></div>
+  </section>
+
+  <!-- FOR DISTRIBUTORS & ARCHIVISTS -->
+  <div class="section-container group-divider" id="for-distributors">
+    <div class="section-kicker">For distributors &amp; archivists</div>
+    <p class="section-desc">The technical part: every video matched to its Google Drive master, and every delivery format, from the DCP to the Skywalker Sound stems.</p>
+  </div>
+
+  <!-- 03 · YOUTUBE <-> GOOGLE DRIVE MASTER SYNC HUB (27 VIDEOS) -->
+  <section class="section-container" id="yt-drive-sync">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">For distributors · Videos</div>
+        <h2 class="section-title">All 27 videos, with their Drive master files</h2>
+        <p class="section-desc">
+          Cross-indexed synchronization between the <strong>4 Official 4K Playlist Streams</strong> (<a href="https://www.youtube.com/playlist?list=PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew" target="_blank" rel="noopener" style="color:var(--accent-gold);">`PLXD6jJUPAEQfHm5_cjT6J_vsuArHpYEew`</a>), the <strong>16 `ROB NILSSON ART FORMS` Channel Videos</strong> (`Trailers`, `HEROES`, `Director's Statement`, `Porcelain War Dialogue`, `Q&As`), and the <strong>7 *9@Night* Feature Screeners</strong>—each linked directly to its exact Google Drive master files (`FINAL CUT`, `TRAILER`, `DNxHD`, `DCP`, `VERSION TO BELINARE`, `9@NIGHT`) and documentary timestamps.
+        </p>
+      </div>
+      <div id="yt-sync-count-label" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-emerald);font-weight:600;"></div>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="filter-row">
+        <div class="chip-group">
+          <span class="chip-label">CHANNEL / SUITE:</span>
+          <button class="filter-chip active" data-ytsync-cat="ALL">All 27 Matched Videos</button>
+          <button class="filter-chip" data-ytsync-cat="Official TWTSTB Playlist">Official 4K Playlist (4)</button>
+          <button class="filter-chip" data-ytsync-cat="Rob Nilsson Art Forms Channel">Rob Nilsson Art Forms Channel (16)</button>
+          <button class="filter-chip" data-ytsync-cat="9@Night Feature Screener">9@Night Feature Screeners (7)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="yt-sync-grid" id="yt-sync-grid"></div>
+  </section>
+
+  <!-- 06 · MASTER DISTRIBUTION & FORMAT ALIGNMENT MATRIX -->
+  <section class="section-container" id="format-matrix">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">For distributors · Formats</div>
+        <h2 class="section-title">Every format and sound file we deliver</h2>
+        <p class="section-desc">
+          Complete technical alignment of every distribution format: from the <strong>310.8 GB 4K 5.1 SMPTE Digital Cinema Package (DCP)</strong> and <strong>728.9 GB Avid DNxHD Archival Mezzanines</strong> to the <strong>Final Cut 5.1 &amp; Stereo MP4s</strong>, <strong>Berlinale 10 GB Screener</strong>, <strong>Skywalker Sound 5.1 &amp; 2.0 WAV Printmasters</strong>, and <strong>27 Uncompressed Studio AIFF Stems</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="format-table-wrap">
+      <table class="format-table">
+        <thead>
+          <tr>
+            <th>Distribution Tier</th>
+            <th>Deliverable &amp; Vault Path</th>
+            <th>Container &amp; Codec</th>
+            <th>Resolution · FPS · Runtime</th>
+            <th>Audio Architecture</th>
+            <th>Exact Size</th>
+            <th>Vault</th>
+          </tr>
+        </thead>
+        <tbody id="format-table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- 27 Skywalker Sound AIFF Stems Patchbay -->
+    <div style="margin-top:2rem;">
+      <div class="section-kicker">Skywalker Sound stems · 27 uncompressed AIFF tracks (64.97 GiB total, 2,463.89 MB each)</div>
+      <h3 style="font-family:var(--font-serif);font-size:1.6rem;margin-bottom:0.35rem;">
+        27 Discrete Feature-Length Stems (`1.aif` – `27.aif`) Bound in `THE WAY THINGS SEEM TO BE.prproj`
+      </h3>
+      <p style="font-size:0.88rem;color:var(--text-secondary);">
+        Supervised and mixed by Academy Award-winning Sound Designer <strong>Al Nelson</strong> at Skywalker Sound (`WTSTB_5_1_Mix_09_30_24.wav` &amp; `WTSTB_ST_Mix_09_30_24.wav`). Click any stem track below to open its uncompressed 2.46 GB AIFF master in Google Drive.
+      </p>
+      <div class="stems-grid" id="stems-27-grid"></div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Enlarged Archival Plate" onclick="window.closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Enlarged Archival Plate" />
+      <div class="lightbox-footer">
+        <span id="lightbox-caption"></span>
+        <button class="btn-sm primary" onclick="window.closeLightbox()">✕ Close Plate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSON / FILM DOSSIER MODAL (TMDB · IMDb · WIKIPEDIA · CREDITS · SCENES) -->
+  <div class="dossier-modal" id="dossier-modal" role="dialog" aria-modal="true" aria-label="Biographical and Filmography Dossier" onclick="window.closeDossierModal()">
+    <div class="dossier-modal-card" id="dossier-modal-card" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- GLOBAL OMNI-SEARCH & COMMAND PALETTE MODAL (⌘K / Ctrl+K) -->
+  <div class="dossier-modal" id="command-palette-modal" role="dialog" aria-modal="true" aria-label="Global Omni-Search across Scenes, People, Films, and Deliverables" onclick="window.closeCommandPalette()">
+    <div class="command-palette-card" onclick="event.stopPropagation()">
+      <div class="command-palette-header">
+        <span style="font-size:1.1rem;">🔍</span>
+        <input
+          type="search"
+          id="omni-search-input"
+          class="omni-search-input"
+          placeholder="Search anything: 125 Scenes, 70 People (TMDB/IMDb/Wiki), 29 Films (TMDB/IMDb/Wiki), 27 YouTube↔Drive Videos, or Formats..."
+          autocomplete="off"
+        />
+        <button class="btn-sm" onclick="window.closeCommandPalette()">✕ Esc</button>
+      </div>
+      <div class="command-palette-body" id="omni-search-results"></div>
+      <div class="command-palette-footer">
+        <span><strong>270+ Indexed Entities</strong> · Instant Jump to 4K Timecode, TMDB/IMDb/Wiki Dossier, or Google Drive Master</span>
+        <span>Press <kbd class="kbd-hint">Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL SAVED STUDY REEL & BOOKMARKS MODAL -->
+  <div class="dossier-modal" id="saved-reel-modal" role="dialog" aria-modal="true" aria-label="Saved Study Reel and Bookmarks" onclick="window.closeSavedReelModal()">
+    <div class="command-palette-card" onclick="event.stopPropagation()">
+      <div class="command-palette-header" style="justify-content:space-between;">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-gold);text-transform:uppercase;">PERSONAL RESEARCH &amp; SCREENING NOTEBOOK</div>
+          <h3 style="font-family:var(--font-serif);font-size:1.55rem;color:var(--text-primary);">⭐ Your Saved Study Reel &amp; Bookmarks</h3>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button class="btn-sm primary" onclick="window.exportSavedReel('md')">⬇ Export Markdown</button>
+          <button class="btn-sm" onclick="window.exportSavedReel('json')">⬇ Export JSON</button>
+          <button class="btn-sm" onclick="window.clearSavedReel()">🗑️ Clear All</button>
+          <button class="btn-sm" onclick="window.closeSavedReelModal()">✕ Close</button>
+        </div>
+      </div>
+      <div class="command-palette-body" id="saved-reel-list" style="padding:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- FESTIVAL PROGRAMMER, DISTRIBUTOR & PRESS KIT (EPK) MODAL -->
+  <div class="dossier-modal" id="epk-modal" role="dialog" aria-modal="true" aria-label="Festival Programmer, Press Kit, and Data Export Hub" onclick="window.closeEpkModal()">
+    <div class="command-palette-card" style="max-width:960px;" onclick="event.stopPropagation()">
+      <div class="command-palette-header" style="justify-content:space-between;">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-gold);text-transform:uppercase;">UNIVERSAL FESTIVAL PROGRAMMER, EXHIBITOR &amp; SCHOLAR TOOLKIT</div>
+          <h3 style="font-family:var(--font-serif);font-size:1.65rem;color:var(--text-primary);">📋 Electronic Press Kit (EPK), Technical Specs &amp; Open Data Exports</h3>
+        </div>
+        <button class="btn-sm" onclick="window.closeEpkModal()">✕ Close</button>
+      </div>
+      <div class="command-palette-body" id="epk-modal-content" style="padding:1.25rem;display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </div>
+  </div>
+
+  <!-- ACCESSIBLE TOAST NOTIFICATION -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite"></div>
+
+  <!-- STICKY MOBILE / TABLET BOTTOM QUICK-JUMP DOCK (APPLE HIG / META TAB BAR) -->
+  <nav class="mobile-bottom-dock" aria-label="Quick Mobile Navigation">
+    <a class="dock-item active" href="#screening-room" data-dock-link="#screening-room">
+      <span class="dock-icon">▶</span>
+      <span class="dock-label">Watch</span>
+    </a>
+    <a class="dock-item" href="#scene-index" data-dock-link="#scene-index">
+      <span class="dock-icon">🗂️</span>
+      <span class="dock-label">Scenes</span>
+    </a>
+    <a class="dock-item" href="#imdb-wiki-encyclopedia" data-dock-link="#imdb-wiki-encyclopedia">
+      <span class="dock-icon">👥</span>
+      <span class="dock-label">People</span>
+    </a>
+    <a class="dock-item" href="#press-letters" data-dock-link="#press-letters">
+      <span class="dock-icon">📸</span>
+      <span class="dock-label">Press</span>
+    </a>
+    <button class="dock-item" type="button" onclick="window.openCommandPalette()" style="background:none;border:none;cursor:pointer;">
+      <span class="dock-icon">🔍</span>
+      <span class="dock-label">Search</span>
+    </button>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <strong>THE WAY THINGS SEEM TO BE (2025/2026)</strong> (<a href="https://www.themoviedb.org/movie/1652188-the-way-things-seem-to-be" target="_blank" rel="noopener" style="color:var(--accent-cyan);text-decoration:none;">TMDB 1652188</a> · <a href="https://www.imdb.com/title/tt15499944/" target="_blank" rel="noopener" style="color:var(--accent-gold);text-decoration:none;">IMDb tt15499944</a>) · Directed &amp; Edited by Zhan Petrov (<a href="https://www.themoviedb.org/person/3264580-zhan-petrov" target="_blank" rel="noopener" style="color:var(--accent-cyan);text-decoration:none;">TMDB 3264580</a> · <a href="https://www.imdb.com/name/nm12665407/" target="_blank" rel="noopener" style="color:var(--accent-gold);text-decoration:none;">IMDb nm12665407</a>) · Produced by Rob Nilsson (<a href="https://www.themoviedb.org/person/148912-rob-nilsson" target="_blank" rel="noopener" style="color:var(--accent-cyan);text-decoration:none;">TMDB 148912</a> · <a href="https://www.imdb.com/name/nm0632300/" target="_blank" rel="noopener" style="color:var(--accent-gold);text-decoration:none;">IMDb nm0632300</a>) · Sound Mix by Al Nelson (<a href="https://www.themoviedb.org/person/1378828-al-nelson" target="_blank" rel="noopener" style="color:var(--accent-cyan);text-decoration:none;">TMDB 1378828</a> · <a href="https://www.imdb.com/name/nm0625131/" target="_blank" rel="noopener" style="color:var(--accent-gold);text-decoration:none;">Skywalker Sound</a>)
+    </div>
+    <div>
+      <a href="docs/CAST_CREW_IMDB_WIKI_ENCYCLOPEDIA.md" style="color:var(--accent-gold);text-decoration:none;">TMDB, IMDb &amp; Wiki Encyclopedia (MD)</a> ·
+      <a href="docs/YOUTUBE_DRIVE_SYNC_INDEX.md" style="color:var(--accent-gold);text-decoration:none;">YouTube ↔ Drive Sync (MD)</a> ·
+      <a href="docs/SCENE_BY_SCENE_INDEX.md" style="color:var(--accent-gold);text-decoration:none;">Scene Index (MD)</a> ·
+      <a href="docs/TRAILER_SCENE_INDEX.md" style="color:var(--accent-gold);text-decoration:none;">Trailer Index (MD)</a> ·
+      <a href="docs/DISTRIBUTION_FORMATS_INDEX.md" style="color:var(--accent-gold);text-decoration:none;">Format Matrix (MD)</a> ·
+      <a href="edl/trailer-index.yaml" style="color:var(--accent-gold);text-decoration:none;">Trailer YAML</a> ·
+      <a href="edl/trailer.edl" style="color:var(--accent-gold);text-decoration:none;">CMX 3600 EDL</a>
+    </div>
+  </footer>
+
+  <script src="scripts/data.js?v=20261023-tmdb"></script>
+  <script src="scripts/app.js?v=20261023-tmdb"></script>
+</body>
+</html>

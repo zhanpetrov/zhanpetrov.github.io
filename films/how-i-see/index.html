@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I See (2025) — a film by Zhan Petrov</title>
+<meta name="description" content="How I See: a 15-minute black-and-white documentary shot on the streets of San Francisco's Tenderloin. Watch the full film and all 41 minutes of uncut street interviews free, with an interactive script studio and map.">
+<link rel="stylesheet" href="../../assets/hub.css">
+<style>
+  /* 360° Tenderloin street footage as a living, black-and-white background */
+  .bg360{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#000;pointer-events:none}
+  .bg360 iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%) scale(1.15);border:0;filter:grayscale(1) contrast(1.15) brightness(.7)}
+  .bg-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.55) 60vh,rgba(8,8,9,.92) 100vh)}
+  body{background:transparent}
+  .film-hero{min-height:calc(100vh - 56px);display:flex;align-items:flex-end;padding-bottom:72px}
+  .film-hero h1{font-size:clamp(56px,11vw,140px);letter-spacing:.02em;text-transform:uppercase;font-weight:800}
+  main section{background:rgba(8,8,9,.92);backdrop-filter:blur(6px)}
+  .vr-note{color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:28px}
+  .donate{background:linear-gradient(135deg,#1b1710,#0f0f10);border:1px solid #4a3d22;border-radius:18px;padding:32px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+  @media(max-width:760px){.donate{grid-template-columns:1fr}}
+  .donate h2{margin-top:0}
+  .tile .cap{font-size:13px}
+  /* Uncut interviews · Script Studio */
+  .studio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}}
+  .studio>*{min-width:0}
+  .studio-left{position:sticky;top:68px}
+  @media(max-width:980px){.studio-left{position:static}}
+  .studio-now{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:10px 0 0}
+  .studio-now b{color:var(--text);font-weight:600}
+  .chapters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+  .chap{flex:0 0 auto;max-width:190px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--text);font:inherit;cursor:pointer}
+  .chap small{display:block;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+  .chap span{display:block;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chap[aria-pressed="true"]{border-color:var(--gold);background:#1d1910}
+  .studio-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .studio-tools input[type="search"]{flex:1 1 200px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:9px 14px;font:inherit;font-size:14px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{background:var(--panel);border:0;color:var(--soft);padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--gold);color:#1a1405;font-weight:600}
+  .chk{font-size:13px;color:var(--soft);display:inline-flex;gap:6px;align-items:center}
+  .page{background:#f4f1ea;color:#141414;border-radius:12px;max-height:72vh;overflow:auto;padding:28px 34px;font-family:"Courier Prime","Courier New",Courier,monospace;font-size:14.5px;line-height:1.45;scroll-behavior:smooth}
+  @media(max-width:600px){.page{padding:18px 16px;font-size:13.5px}}
+  .page .slug{font-weight:700;text-transform:uppercase;margin:0 0 10px}
+  .page .action{margin:0 0 18px;color:#333}
+  .line{position:relative;border-radius:6px;padding:6px 8px 6px 64px;margin:0 -8px 6px;cursor:pointer}
+  .line:hover{background:#e8e2d4}
+  .line.now{background:#f1dfa8}
+  .line .t{position:absolute;left:8px;top:7px;font-size:11.5px;color:#7a6a45}
+  .line .cue{display:block;text-transform:uppercase;margin-left:22%;font-weight:700}
+  .line .dia{display:block;margin:0 12% 0 10%}
+  .page.plain .line .cue{margin-left:0;display:inline}
+  .page.plain .line .cue::after{content:": "}
+  .page.plain .line .dia{display:inline;margin:0}
+  .line .add{position:absolute;right:6px;top:4px;opacity:0;background:#141414;color:#f4f1ea;border:0;border-radius:999px;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:26px}
+  .line:hover .add,.line .add:focus{opacity:1}
+  .line.picked .add{opacity:1;background:#b8892b}
+  .line mark{background:#ffd75e}
+  .hitgroup{font-weight:700;margin:16px 0 6px;text-transform:uppercase}
+  #map{height:330px;border-radius:12px;border:1px solid var(--line);margin-top:16px;background:#111}
+  .leaflet-container{font:inherit}
+  .pin{background:var(--gold);color:#1a1405;border-radius:50%;width:26px!important;height:26px!important;line-height:26px;text-align:center;font-weight:700;font-size:12px;border:2px solid #000;box-shadow:0 0 0 3px rgba(212,168,74,.35)}
+  .pin.cam{background:#fff}
+  .offmap{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .offmap button{background:none;border:0;color:var(--accent);font:inherit;font-size:12.5px;cursor:pointer;padding:0 6px 0 0}
+  .bin{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .bin h3{margin:0 0 4px;font-size:15px}
+  .bin ol{margin:8px 0;padding-left:20px;max-height:200px;overflow:auto}
+  .bin li{font-size:13px;margin-bottom:6px}
+  .bin li .ctl{float:right;white-space:nowrap}
+  .bin li .ctl button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:6px;font-size:11px;padding:1px 6px;cursor:pointer;margin-left:2px}
+  .bin .empty{color:var(--muted);font-size:13px}
+  .bin .btns{margin-top:6px}
+  .bin .btn{padding:7px 12px;font-size:13px}
+  @media (prefers-reduced-motion: reduce){.bg360{display:none}.bg-shade{background:#080809}}
+</style>
+</head>
+<body>
+<div class="bg360" aria-hidden="true">
+  <iframe src="https://www.youtube-nocookie.com/embed/f-DT6I0NT-I?autoplay=1&mute=1&loop=1&playlist=f-DT6I0NT-I&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0" title="" tabindex="-1" allow="autoplay; encrypted-media"></iframe>
+</div>
+<div class="bg-shade" aria-hidden="true"></div>
+
+<div class="topbar"><div class="wrap">
+  <a class="back" href="../../">← Zhan Petrov</a>
+  <ul>
+    <li><a href="#watch">Watch</a></li>
+    <li><a href="#uncut">Script Studio</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#interviews">Fragments</a></li>
+    <li><a href="#film">The film</a></li>
+    <li><a href="#screenings">Screenings</a></li>
+    <li><a href="#credits">Credits</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+</div></div>
+
+<header class="film-hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">A film by Zhan Petrov · Tenderloin, San Francisco</div>
+    <h1>How I See</h1>
+    <div class="facts"><span>2025</span><span>Documentary short</span><span>15 min</span><span>Black &amp; white</span><span>English</span></div>
+    <p class="lede">A Ukrainian filmmaker walks the Tenderloin with a camera and finds two landscapes of ruin in one frame: the sudden destruction of war at home, and the slow attrition of neglect on the streets of one of the richest cities on earth.</p>
+    <div class="btns">
+      <a class="btn primary" href="#watch">▶ Watch the film free</a>
+      <a class="btn" href="#uncut">Full uncut interviews · Script Studio</a>
+      <a class="btn gold" href="#support">Donate any amount</a>
+    </div>
+    <div class="vr-note">Background: 360° footage from Hyde &amp; Ellis, Tenderloin · <a href="https://youtu.be/f-DT6I0NT-I" target="_blank" rel="noopener">look around in 360° ↗</a></div>
+  </div>
+</div></header>
+
+<main>
+<section id="watch"><div class="wrap">
+  <div class="eyebrow">Watch · free</div>
+  <h2 data-now-playing>How I See — full film</h2>
+  <div class="video"><iframe id="player" src="https://www.youtube-nocookie.com/embed/gpwR2AdfO5U?rel=0" title="How I See — full film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <div class="btns" style="margin-top:16px">
+    <button class="btn" data-yt="gpwR2AdfO5U" data-label="How I See — full film">Full film · 14:34</button>
+    <button class="btn" data-yt="f-DT6I0NT-I" data-label="Hyde &amp; Ellis — 360° street view">360° street view</button>
+    <a class="btn gold" href="#support">Enjoyed it? Donate</a>
+  </div>
+</div></section>
+
+<section id="uncut"><div class="wrap">
+  <div class="eyebrow">Full uncut interviews · free</div>
+  <h2>Script Studio</h2>
+  <p class="sub">All 41 minutes of street interviews, uncut and free: 11 encounters with 13 people. Each is laid out as a verbatim screenplay, so you can read along while it plays. Click any line to jump there. Press + on a line to add it to your own cut, then play your cut back or download it as a script.</p>
+
+  <div class="studio">
+    <div class="studio-left">
+      <div class="video"><div id="studio-player"></div></div>
+      <div class="studio-now"><span id="studio-now"><b>Full uncut reel</b> · 41:43</span><a href="https://youtu.be/QgwRsArIVKI" target="_blank" rel="noopener">YouTube ↗</a></div>
+
+      <div id="map" role="region" aria-label="Map of where the interviews were filmed"></div>
+      <div class="offmap" id="offmap"></div>
+
+      <div class="bin" id="bin">
+        <h3>My cut</h3>
+        <div class="meta" id="bin-meta">Press + on any line to build a paper edit.</div>
+        <ol id="bin-list"></ol>
+        <div class="btns">
+          <button class="btn primary" id="cut-play">▶ Play my cut</button>
+          <button class="btn" id="cut-script">Download script</button>
+          <button class="btn" id="cut-link">Copy link</button>
+          <button class="btn" id="cut-clear">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chapters" id="chapters" role="group" aria-label="Interviews"></div>
+      <div class="studio-tools">
+        <input id="studio-q" type="search" placeholder="Search all 41 minutes of interviews…" aria-label="Search transcripts">
+        <span class="seg" role="group" aria-label="Layout"><button id="v-script" aria-pressed="true">Screenplay</button><button id="v-plain" aria-pressed="false">Transcript</button></span>
+        <label class="chk"><input type="checkbox" id="follow" checked> Follow along</label>
+      </div>
+      <div class="page" id="page" aria-live="off"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="interviews"><div class="wrap">
+  <div class="eyebrow">Interview fragments</div>
+  <h2>The people of the Tenderloin, in their own words</h2>
+  <p class="sub">Real, unscripted encounters recorded on the streets, transit corridors and train tracks of the Tenderloin. Click any interview to play it above.</p>
+  <div class="grid g4" id="interview-grid"></div>
+  <p class="meta" style="margin-top:16px">The interviews also became the first project in <a href="https://scriptlab.cloud" target="_blank" rel="noopener">Film Script Lab</a>, the screenplay tool Zhan Petrov built at 220 Lab.</p>
+</div></section>
+
+<section id="film"><div class="wrap">
+  <div class="eyebrow">The film</div>
+  <h2>Filmed at eye level</h2>
+  <div class="grid g2">
+    <div style="color:var(--soft)">
+      <p>Drawn into the Tenderloin by the street-level cinema of his mentor Rob Nilsson, Zhan Petrov walked its blocks and alleys with a camera to listen to people surviving on the margins. Street encounters are woven together with conversations with Bay Area filmmakers Rob Nilsson and Robert N. Zagone and Ukrainian war filmmaker Mstyslav Chernov.</p>
+      <p>On the first night of shooting, the crew was attacked on the street and the camera equipment was smashed; technicians salvaged every frame from the damaged phones. Petrov went back to the same blocks with a local guide who knew the neighborhood from within, and finished the film at eye level.</p>
+    </div>
+    <blockquote>My subject is the slow death of human decency caused by systemic neglect and the predations of unchecked money and power. This is how I see.<cite>— Zhan Petrov</cite></blockquote>
+  </div>
+</div></section>
+
+<section id="screenings"><div class="wrap">
+  <div class="eyebrow">Screenings &amp; press</div>
+  <h2>Screenings &amp; press</h2>
+  <div class="grid g2">
+    <a class="card" href="https://www.tenderloinmuseum.org/public-programs-2026-1/2026/5/7/rob-nilssons-chalk-1996" target="_blank" rel="noopener">
+      <span class="meta">May 7, 2026 · San Francisco</span>
+      <h3>Tenderloin Museum, 398 Eddy St</h3>
+      <p>Screened as the opening prelude to Rob Nilsson's <i>Chalk</i> (1996), followed by a filmmaker discussion.</p>
+    </a>
+    <a class="card" href="https://cinesourcemagazine.com/index.php?/site/comments/zhan_petrov_a_new_voice_in_improv_film_from_ukraine/" target="_blank" rel="noopener">
+      <span class="meta">CineSource Magazine · Profile by Doniphan Blair</span>
+      <h3>Zhan Petrov: A New Voice in Improv Film from Ukraine</h3>
+      <p>Read the article ↗</p>
+    </a>
+  </div>
+  <div class="links-list" style="margin-top:18px">
+    <a class="btn" href="https://filmfreeway.com/projects/4067236" target="_blank" rel="noopener">FilmFreeway</a>
+    <a class="btn" href="https://howisee.homes/" target="_blank" rel="noopener">howisee.homes</a>
+    <a class="btn" href="https://www.robnilssonartforms.com" target="_blank" rel="noopener">Rob Nilsson Art Forms</a>
+  </div>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <div class="eyebrow">Credits</div>
+  <h2>Credits</h2>
+  <dl class="credits">
+    <dt>Presented by</dt><dd>Tenderloin Museum · Rob Nilsson Art Forms</dd>
+    <dt>Director, writer &amp; editor</dt><dd>Zhan Petrov</dd>
+    <dt>Executive producer</dt><dd>Rob Nilsson</dd>
+    <dt>Producers</dt><dd>Zhan Petrov, Rob Nilsson</dd>
+    <dt>Camera</dt><dd>Zhan Petrov, Jeff Kao, Timofei Glin, Tatiana Scutelnic, Anastasia Shubina, Konstantin Kodincev</dd>
+    <dt>Location sound</dt><dd>Jeff Kao</dd>
+    <dt>Featuring</dt><dd>Rob Nilsson, Mstyslav Chernov, Robert N. Zagone</dd>
+    <dt>Special moments</dt><dd>Conversation with Mstyslav Chernov at Smith Rafael Film Center, San Rafael (August 2025) · Conversation with Robert N. Zagone, Rob Nilsson, Zhan Petrov and Yanji Sherpa at Lama Bar, San Pablo (September 2025)</dd>
+    <dt>Edited in</dt><dd>Adobe Premiere Pro</dd>
+    <dt>AI tools used</dt><dd>Sora · Veo 3 · Flow · Whisk · GPT-5 · Gemini (Deep Research) · ElevenLabs · Suno</dd>
+    <dt>Format</dt><dd>Digital · Black &amp; white · 16:9 · English · 15 minutes</dd>
+    <dt>Copyright</dt><dd>© 2026 Rob Nilsson Art Forms</dd>
+  </dl>
+</div></section>
+
+<section id="support"><div class="wrap">
+  <div class="donate">
+    <div>
+      <div class="eyebrow">Support the film</div>
+      <h2>Free to watch. Pay what it was worth to you.</h2>
+      <p style="color:var(--soft);margin:0">How I See and the street interviews are free for everyone. If the film moved you, you can donate any amount: it goes toward finishing and screening the work, and toward the next film.</p>
+    </div>
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn gold" href="https://buy.stripe.com/7sYeVd09S1nn6tY09q7g402" target="_blank" rel="noopener">Donate any amount ↗</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Rob Nilsson Art Forms · <a href="../../">Zhan Petrov — all films</a></div></footer>
+
+<script>
+  // Street interviews from the "How I See Fragments" playlist, in order
+  var INTERVIEWS = [
+    ["bLfvP505sUo",1,"60 Years Old & Drug Confessions","0:50"],["x1l_hRYEnks",2,"Fentanyl Overdose, Humiliation, and Daughter","0:52"],
+    ["3tXj_AEcWEw",3,"Lost Everything After First Smoke","0:41"],["L37yYNfzoBw",4,"60, Addict, Homeless After Mom's Death","0:32"],
+    ["50PB-uP07X8",5,"Identity Theft: Protect Your Info or Rebuild From Scratch","0:38"],["ko9etCVDSkY",6,"Disowned at 15: Poodle's Story","0:45"],
+    ["pnC6z7_GdG0",7,"Why I Carry a Knife","0:43"],["NR_4uXUHTAg",8,"Thanksgiving: Kicked Out & Addicted","0:59"],
+    ["oNns5Lz9v8s",9,"Homeless & Addicted: Living on the Streets","0:34"],["7ri2cNI8neg",10,"A Life Battling Drugs & Loss","0:33"],
+    ["oIDJwaq-mzU",11,"A Young Woman's Struggles: Addiction, Aid & Education","0:42"],["SwcbxI0e79k",12,"Sister, Mom's Car and $4,000","0:51"],
+    ["yMJlunLzODA",13,"Kids, Speed and a Generation","0:26"],["OH8D2VB0wZ4",14,"Sold Phone for Crack: A Valentine's Day Rejection","0:37"],
+    ["sEOf4JTtAd8",15,"Sleeping in the Park, Losing Everything","0:51"],["9mQ03TlYJUY",16,"Abandoned & Alone","0:40"],
+    ["VmrWj98FUx4",17,"33 Years Living with HIV","0:59"],["kUr3psGSntg",18,"Chronic Pain, AIDS and Freedom","0:36"],
+    ["CCBx5TWxK0w",19,"A Kid Yearning to Meet Daddy","0:54"],["Dy8f5pvJy3s",21,"Identity Theft: Accounts Hacked","0:38"],
+    ["hSLH7LzhgRg",22,"Sister's Secret: Valentine's Day","1:01"],["oxaZUFqTKX8",23,"Fentanyl Addiction & Injection Sites","0:35"],
+    ["YWL3CNL5vzk",24,"From City Streets to Drugs","0:41"],["tn-lBWjeEME",25,"A 30-Day Walk","0:57"],
+    ["RICtKgfRQ5A",26,"Living Safely & Family Connection","0:32"],["BMTIOE_p0KI",27,"Remembering Mom","0:20"],
+    ["GOTjHDCxFwo",28,"Under the Bridge: Night Confession","0:55"],["zd4g4LH7zfo",29,"Mother's Death, Cancer and Misunderstandings","0:32"],
+    ["lXEqLnKgZIU",30,"A Nomad's Journey: From Home Loss to Travel","0:44"],["FaY5ww9pV5U",31,"Coma, a Missing Friend & Fentanyl","0:34"],
+    ["y6SOA5rP1fw",32,"Witnessing Violence & Feeling Used","0:41"],["zJU_GHpc1IY",33,"A Friend's Drug Death","0:39"],
+    ["vTkBajPE2sI",34,"Missing Family: A Message of Love","0:25"]
+  ];
+  document.getElementById('interview-grid').innerHTML = INTERVIEWS.map(function (r) {
+    var label = '#' + r[1] + ' ' + r[2];
+    return '<button class="tile" data-yt="' + r[0] + '" data-label="Interview ' + label.replace(/"/g, '&quot;') + '"><img><span class="cap">' + label + '<span class="meta">' + r[3] + '</span></span></button>';
+  }).join('');
+</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="uncut.js"></script>
+<script>
+(function () {
+  var VID = 'QgwRsArIVKI', U = window.UNCUT, END = 41 * 60 + 43;
+  var sec = function (t) { var p = t.split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+  var fmt = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // Flatten every spoken line with its in/out points
+  var LINES = [];
+  U.forEach(function (c, ci) { c.turns.forEach(function (x) { LINES.push({ ci: ci, t: sec(x[0]), s: x[1], line: x[2] }); }); });
+  LINES.forEach(function (l, i) { l.i = i; l.out = i + 1 < LINES.length ? LINES[i + 1].t : END; });
+  U.forEach(function (c, ci) { c.end = ci + 1 < U.length ? U[ci + 1].start : END; });
+
+  var state = { ch: 0, q: '', plain: false, follow: true, cut: [], playingCut: -1 };
+  var page = document.getElementById('page');
+
+  // ---- Player (YouTube IFrame API) ----
+  var player = null, ready = false;
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('studio-player', {
+      host: 'https://www.youtube-nocookie.com', videoId: VID,
+      playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
+      events: { onReady: function () { ready = true; } }
+    });
+  };
+  var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  function seek(t, play) { if (!ready) return; player.seekTo(t, true); if (play !== false) player.playVideo(); }
+
+  // ---- Chapters ----
+  var chapBox = document.getElementById('chapters');
+  chapBox.innerHTML = U.map(function (c, i) { return '<button class="chap" data-ch="' + i + '"><small>' + c.n + ' · ' + c.time + '</small><span>' + esc(c.name) + '</span></button>'; }).join('');
+  chapBox.addEventListener('click', function (e) { var b = e.target.closest('.chap'); if (!b) return; openChapter(+b.dataset.ch, true); });
+  function openChapter(i, play) {
+    state.ch = i; state.q = ''; document.getElementById('studio-q').value = ''; render();
+    page.scrollTop = 0; if (play) seek(U[i].start);
+  }
+
+  // ---- Script page ----
+  function lineHTML(l, hl) {
+    var text = esc(l.line);
+    if (hl) text = text.replace(new RegExp('(' + hl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+    var picked = state.cut.indexOf(l.i) >= 0;
+    return '<div class="line' + (picked ? ' picked' : '') + '" data-i="' + l.i + '"><span class="t">' + fmt(l.t) + '</span>' +
+      '<span class="cue">' + esc(l.s) + '</span><span class="dia">' + text + '</span>' +
+      '<button class="add" data-add="' + l.i + '" aria-label="' + (picked ? 'Remove from' : 'Add to') + ' my cut">' + (picked ? '✓' : '+') + '</button></div>';
+  }
+  function render() {
+    chapBox.querySelectorAll('.chap').forEach(function (b) { b.setAttribute('aria-pressed', !state.q && +b.dataset.ch === state.ch); });
+    page.classList.toggle('plain', state.plain);
+    if (state.q) {
+      var hits = LINES.filter(function (l) { return (l.line + ' ' + l.s).toLowerCase().indexOf(state.q) >= 0; });
+      var html = '<p class="action">' + hits.length + ' line' + (hits.length === 1 ? '' : 's') + ' mention “' + esc(state.q) + '”.</p>', last = -1;
+      hits.forEach(function (l) { if (l.ci !== last) { html += '<p class="hitgroup">' + U[l.ci].n + ' · ' + esc(U[l.ci].name) + '</p>'; last = l.ci; } html += lineHTML(l, state.q); });
+      page.innerHTML = html;
+    } else {
+      var c = U[state.ch];
+      page.innerHTML = '<p class="slug">' + c.n + '. EXT. ' + esc(c.place) + ' — ' + c.time + '</p>' +
+        '<p class="action">' + (c.from ? 'Came to San Francisco from ' + esc(c.from) + '. ' : '') + esc(c.bio) + (c.inFilm ? ' <i>(Appears in the 15-minute film.)</i>' : '') + '</p>' +
+        LINES.filter(function (l) { return l.ci === state.ch; }).map(function (l) { return lineHTML(l); }).join('');
+    }
+  }
+  page.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add]');
+    if (add) { toggleCut(+add.dataset.add); return; }
+    var ln = e.target.closest('.line'); if (ln) { var l = LINES[+ln.dataset.i]; if (state.q) state.ch = l.ci; seek(l.t); }
+  });
+  document.getElementById('studio-q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); render(); });
+  function setView(plain) { state.plain = plain; document.getElementById('v-script').setAttribute('aria-pressed', !plain); document.getElementById('v-plain').setAttribute('aria-pressed', plain); render(); }
+  document.getElementById('v-script').onclick = function () { setView(false); };
+  document.getElementById('v-plain').onclick = function () { setView(true); };
+  document.getElementById('follow').onchange = function (e) { state.follow = e.target.checked; };
+
+  // ---- Follow along: highlight the line being spoken ----
+  var lastLine = -1;
+  setInterval(function () {
+    if (!ready || !player.getCurrentTime) return;
+    var t = player.getCurrentTime(), st = player.getPlayerState && player.getPlayerState();
+    // Cut playback: jump to the next clip when this one ends
+    if (state.playingCut >= 0 && st === 1) {
+      var cur = LINES[state.cut[state.playingCut]];
+      if (t >= cur.out - 0.2 || t < cur.t - 2) {
+        state.playingCut++;
+        if (state.playingCut >= state.cut.length) { state.playingCut = -1; player.pauseVideo(); markBin(); }
+        else { seek(LINES[state.cut[state.playingCut]].t); markBin(); }
+      }
+    }
+    var cur2 = null; for (var i = LINES.length - 1; i >= 0; i--) { if (LINES[i].t <= t + 0.3) { cur2 = LINES[i]; break; } }
+    if (!cur2 || cur2.i === lastLine) return; lastLine = cur2.i;
+    document.getElementById('studio-now').innerHTML = '<b>' + esc(U[cur2.ci].name) + '</b> · ' + fmt(t) + ' / 41:43';
+    if (st !== 1) return;
+    if (!state.q && cur2.ci !== state.ch && state.follow) { state.ch = cur2.ci; render(); }
+    page.querySelectorAll('.line.now').forEach(function (n) { n.classList.remove('now'); });
+    var el = page.querySelector('.line[data-i="' + cur2.i + '"]');
+    if (el) { el.classList.add('now'); if (state.follow) page.scrollTop = el.offsetTop - page.clientHeight / 3; }
+  }, 400);
+
+  // ---- My cut (paper edit) ----
+  function toggleCut(i) { var k = state.cut.indexOf(i); if (k >= 0) state.cut.splice(k, 1); else state.cut.push(i); state.playingCut = -1; renderBin(); render(); }
+  function cutLen() { return state.cut.reduce(function (a, i) { return a + (LINES[i].out - LINES[i].t); }, 0); }
+  function renderBin() {
+    var ol = document.getElementById('bin-list');
+    document.getElementById('bin-meta').textContent = state.cut.length ? state.cut.length + ' clip' + (state.cut.length === 1 ? '' : 's') + ' · ' + fmt(cutLen()) : 'Press + on any line to build a paper edit.';
+    ol.innerHTML = state.cut.map(function (i, k) { var l = LINES[i]; return '<li data-k="' + k + '"><span class="ctl"><button data-mv="-1" aria-label="Move up">↑</button><button data-mv="1" aria-label="Move down">↓</button><button data-rm aria-label="Remove">×</button></span><b>' + fmt(l.t) + '</b> ' + esc(l.s) + ' — ' + esc(l.line.slice(0, 70)) + (l.line.length > 70 ? '…' : '') + '</li>'; }).join('');
+    markBin();
+  }
+  function markBin() { document.querySelectorAll('#bin-list li').forEach(function (li) { li.style.color = +li.dataset.k === state.playingCut ? 'var(--gold)' : ''; }); }
+  document.getElementById('bin-list').addEventListener('click', function (e) {
+    var li = e.target.closest('li'); if (!li) return; var k = +li.dataset.k;
+    if (e.target.closest('[data-rm]')) { state.cut.splice(k, 1); }
+    else if (e.target.closest('[data-mv]')) { var j = k + +e.target.closest('[data-mv]').dataset.mv; if (j < 0 || j >= state.cut.length) return; var tmp = state.cut[k]; state.cut[k] = state.cut[j]; state.cut[j] = tmp; }
+    else { seek(LINES[state.cut[k]].t); return; }
+    state.playingCut = -1; renderBin(); render();
+  });
+  document.getElementById('cut-play').onclick = function () { if (!state.cut.length) return; state.playingCut = 0; seek(LINES[state.cut[0]].t); markBin(); document.getElementById('studio-player').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  document.getElementById('cut-clear').onclick = function () { state.cut = []; state.playingCut = -1; renderBin(); render(); };
+  document.getElementById('cut-script').onclick = function () {
+    if (!state.cut.length) return;
+    var out = 'Title: My cut of HOW I SEE — street interviews\nCredit: Footage and interviews by\nAuthor: Zhan Petrov\nSource: https://youtu.be/' + VID + '\n\n', lastCh = -1;
+    state.cut.forEach(function (i) { var l = LINES[i]; if (l.ci !== lastCh) { out += 'EXT. ' + U[l.ci].place.toUpperCase() + '\n\n'; lastCh = l.ci; } out += '[[' + fmt(l.t) + '–' + fmt(l.out) + ']]\n' + l.s.toUpperCase() + '\n' + l.line + '\n\n'; });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'text/plain' })); a.download = 'how-i-see-my-cut.fountain'; a.click();
+  };
+  document.getElementById('cut-link').onclick = function () {
+    var url = location.href.split('#')[0] + '#cut=' + state.cut.join('.');
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { document.getElementById('bin-meta').textContent = 'Link copied. Anyone who opens it gets your cut.'; }, function () { prompt('Copy this link:', url); });
+  };
+  var m = location.hash.match(/cut=([\d.]+)/);
+  if (m) { state.cut = m[1].split('.').map(Number).filter(function (i) { return LINES[i]; }); setTimeout(function () { document.getElementById('uncut').scrollIntoView(); }, 300); }
+
+  // ---- Map ----
+  // Pins sit at street level, only where a chapter names a place; spots are approximate.
+  var PLACES = [
+    { ch: 7, ll: [37.78395, -122.41125], label: 'Taylor Street, Tenderloin' },
+    { ch: 8, ll: [37.78340, -122.41400], label: 'Tenderloin sidewalk (block not recorded)' },
+    { ch: 9, ll: [37.78263, -122.41593], label: 'Turk-Hyde Mini Park' },
+    { ch: 4, ll: [37.77660, -122.39470], label: '4th & King Caltrain' },
+    { ch: 5, ll: [37.77150, -122.39300], label: 'Mission Creek' }
+  ];
+  if (window.L) {
+    var map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView([37.7800, -122.4040], 14);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+    PLACES.forEach(function (p) {
+      var c = U[p.ch];
+      L.marker(p.ll, { icon: L.divIcon({ className: 'pin', html: String(+c.n), iconSize: [26, 26] }) }).addTo(map)
+        .bindTooltip('<b>' + esc(c.name) + '</b><br>' + esc(p.label) + ' · ' + c.time)
+        .on('click', function () { openChapter(p.ch, true); });
+    });
+    L.marker([37.78455, -122.41630], { icon: L.divIcon({ className: 'pin cam', html: '360', iconSize: [26, 26] }) }).addTo(map)
+      .bindTooltip('<b>Hyde &amp; Ellis</b><br>360° street view: the page background');
+  } else { document.getElementById('map').style.display = 'none'; }
+  var pinned = PLACES.map(function (p) { return p.ch; });
+  document.getElementById('offmap').innerHTML = 'Pins are approximate. Also filmed around San Francisco: ' + U.map(function (c, i) { return pinned.indexOf(i) < 0 ? '<button data-ch="' + i + '">' + +c.n + '. ' + esc(c.place) + '</button>' : ''; }).join('');
+  document.getElementById('offmap').addEventListener('click', function (e) { var b = e.target.closest('[data-ch]'); if (b) openChapter(+b.dataset.ch, true); });
+
+  render(); renderBin();
+})();
+</script>
+<script src="../../assets/hub.js"></script>
+</body>
+</html>

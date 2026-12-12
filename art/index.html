@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art — Gaza multi-art installation, Rob Nilsson's paintings and early AI experiments · Zhan Petrov</title>
+<meta name="description" content="GAZA, a multi-art light installation by Rob Nilsson and Zhan Petrov (Berkeley, 2024); Rob Nilsson's paintings from Nigeria, Boston, Marin and Berkeley; and Zhan Petrov's early AI experiments from 2023 and 2024.">
+<link rel="stylesheet" href="../assets/hub.css">
+<style>
+  .film-hero{background:radial-gradient(ellipse at 20% 0%,#3a1712 0,transparent 55%),radial-gradient(ellipse at 85% 20%,#151c33 0,transparent 50%)}
+  .install{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;margin-bottom:36px}
+  @media(max-width:860px){.install{grid-template-columns:1fr}}
+  .install figure{margin:0;background:#000;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:zoom-in}
+  .install img{width:100%;display:block}
+  .install h3{font-size:28px;margin:6px 0 8px}
+  .install .who{color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  .install p{color:var(--soft)}
+  .studies{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .studies img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--soft);padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
+  .gallery{columns:4 220px;column-gap:14px}
+  .work{break-inside:avoid;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .work img{width:100%;display:block;cursor:zoom-in;background:#000}
+  .work figcaption{padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.35}
+  .work figcaption b{display:block;color:var(--text);font-size:14px;font-weight:600}
+  .work figcaption a{font-size:12px}
+  .work[hidden]{display:none}
+
+  .ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .ai{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ai img,.ai video{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in;background:#000}
+  .ai figcaption{padding:10px 12px;font-size:12.5px;color:var(--muted);font-style:italic;line-height:1.35}
+  .ai figcaption b{font-style:normal;color:var(--text);display:block;font-size:13px;margin-bottom:2px}
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 22px}
+  .timeline div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--soft)}
+  .timeline b{display:block;color:var(--text)}
+
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:100%;max-height:86vh;border-radius:6px}
+  .lightbox p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:14px;margin:0;padding:0 20px}
+  .list{padding-left:20px;color:var(--soft);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="back" href="../">← Zhan Petrov</a>
+  <ul>
+    <li><a href="#multi-art">Multi-Art</a></li>
+    <li><a href="#paintings">Rob Nilsson's paintings</a></li>
+    <li><a href="#ai">Early AI experiments</a></li>
+    <li><a href="#links">Links</a></li>
+  </ul>
+</div></div>
+
+<header class="film-hero"><div class="wrap">
+  <div class="eyebrow">Rob Nilsson Art Forms · Berkeley</div>
+  <h1>Art</h1>
+  <p class="lede">Multi-art light installations made with Rob Nilsson, a selection from his sixty years of painting, and my first experiments with AI image and video tools in 2023 and 2024.</p>
+  <div class="btns">
+    <a class="btn primary" href="#multi-art">GAZA · Multi-Art</a>
+    <a class="btn" href="#paintings">Paintings</a>
+    <a class="btn" href="#ai">Early AI experiments</a>
+    <a class="btn gold" href="https://www.robnilssonartforms.com" target="_blank" rel="noopener">Rob Nilsson Art Forms ↗</a>
+  </div>
+</div></header>
+
+<main>
+<section id="multi-art"><div class="wrap">
+  <div class="eyebrow">Multi-Art light installations</div>
+  <h2>Painting, light and war</h2>
+
+  <div class="install">
+    <figure data-full="img/rob/gaza.jpg" data-cap="GAZA · multi-art light installation · Rob Nilsson &amp; Zhan Petrov · Berkeley 2024 · 90 × 40 in"><img src="img/rob/gaza.jpg" alt="GAZA, multi-art light installation"></figure>
+    <div>
+      <div class="who">Rob Nilsson &amp; Zhan Petrov</div>
+      <h3>GAZA</h3>
+      <div class="meta">Multi-art light installation · Berkeley, 2024 · 90 × 40 in</div>
+      <p>A multi-art light installation about the war in Gaza, made together by Rob Nilsson and me.</p>
+      <div class="links"><a href="https://www.robnilssonartforms.com/product-page/gaza-multi-art-light-installation" target="_blank" rel="noopener">See it on Rob Nilsson Art Forms ↗</a></div>
+    </div>
+  </div>
+
+  <div class="install">
+    <figure data-full="img/rob/ukraine-at-war.jpg" data-cap="UKRAINE AT WAR · multi-art light installation · Rob Nilsson · Berkeley 2024 · 48 × 48 in"><img src="img/rob/ukraine-at-war.jpg" alt="UKRAINE AT WAR, multi-art light installation"></figure>
+    <div>
+      <div class="who">Rob Nilsson</div>
+      <h3>UKRAINE AT WAR</h3>
+      <div class="meta">Multi-art light installation · Berkeley, 2024 · 48 × 48 in</div>
+      <p>Rob Nilsson's multi-art light installation about the war in Ukraine, shown here with two of his <i>Study for Ukraine</i> pen-and-ink drawings from 1989.</p>
+      <div class="studies">
+        <img src="img/rob/study-for-ukraine.jpg" alt="Study for Ukraine, pen and ink, 1989" data-full="img/rob/study-for-ukraine.jpg" data-cap="Study for Ukraine · pen &amp; ink · Berkeley 1989">
+        <img src="img/rob/study-for-ukraine-3.jpg" alt="Study for Ukraine #3, pen and ink, 1989" data-full="img/rob/study-for-ukraine-3.jpg" data-cap="Study for Ukraine #3 · pen &amp; ink · Berkeley 1989">
+      </div>
+      <div class="links" style="margin-top:10px"><a href="https://www.robnilssonartforms.com/product-page/ukraine-at-war-multi-art-light-installation" target="_blank" rel="noopener">See it on Rob Nilsson Art Forms ↗</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="paintings"><div class="wrap">
+  <div class="eyebrow">Rob Nilsson's paintings</div>
+  <h2>Sixty years of painting</h2>
+  <p class="sub">Rob Nilsson painted in Nigeria and Fernando Po in the 1960s, then in Boston, Marin County and Berkeley. Rob Nilsson Art Forms catalogues and art-directs nearly a thousand of his works. Here is a selection; click any one to see it larger.</p>
+  <div class="chips" id="eras" role="group" aria-label="Filter by studio"></div>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+  <div class="eyebrow">Early AI experiments · 2023–2024</div>
+  <h2>Before the AI films</h2>
+  <p class="sub">In 2023, while we were planning Rob Nilsson Art Forms, I began testing AI tools: generating paintings from written prompts, upscaling a painting, and turning a still into a moving shot. Each caption below is the prompt I used.</p>
+  <div class="timeline">
+    <div><b>June 2023</b>Adobe Firefly (beta): about 100 paintings generated from prompts</div>
+    <div><b>October 2023</b>AI upscale of a painting to 10,668 × 8,001 px</div>
+    <div><b>February 2024</b>Runway Gen-2: a still turned into a moving shot</div>
+    <div><b>2026</b>AI-assisted short films: YO, Unknown Citizen, All Watched Over</div>
+  </div>
+  <div class="ai-grid" id="ai-grid">
+    <figure class="ai"><video src="img/ai/gen2-2024.mp4" autoplay muted loop playsinline aria-label="Runway Gen-2 test, February 2024"></video><figcaption><b>Runway Gen-2 · February 2024</b>Image to video, from a still frame</figcaption></figure>
+    <figure class="ai"><img src="img/ai/upres-painting.jpg" alt="" loading="lazy" data-full="img/ai/upres-painting.jpg" data-cap="AI upscale of a painting · October 2023"><figcaption><b>AI upscale · October 2023</b>A painting upscaled to 10,668 × 8,001 px</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-1.jpg" alt="" loading="lazy" data-full="img/ai/firefly-1.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“Create an emotionally charged painting inspired by German Expressionism…”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-3.jpg" alt="" loading="lazy" data-full="img/ai/firefly-3.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“Side profile face and ocean, double exposure portrait…”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-4.jpg" alt="" loading="lazy" data-full="img/ai/firefly-4.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“Frenzied seas and burning land”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-2.jpg" alt="" loading="lazy" data-full="img/ai/firefly-2.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“Envision a canvas saturated with vibrant clashing colors and deep dramatic shadows…”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-5.jpg" alt="" loading="lazy" data-full="img/ai/firefly-5.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“Poetry in motion with the subtle hue of existential angst”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-7.jpg" alt="" loading="lazy" data-full="img/ai/firefly-7.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“…inspired by German Expressionism…”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-8.jpg" alt="" loading="lazy" data-full="img/ai/firefly-8.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“…inspired by Impressionism…”</figcaption></figure>
+    <figure class="ai"><img src="img/ai/firefly-6.jpg" alt="" loading="lazy" data-full="img/ai/firefly-6.jpg" data-cap="Adobe Firefly · June 2023"><figcaption><b>Adobe Firefly · June 2023</b>“A tunnel of perfect symmetrical fractal psychedelic patterns…”</figcaption></figure>
+  </div>
+
+  <h3 style="margin:36px 0 12px">Where it led: AI-assisted short films, 2026</h3>
+  <div class="video" style="max-width:960px"><iframe id="player" src="https://www.youtube-nocookie.com/embed/U5-MvNoxlu8?rel=0" title="AI short films" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <p class="note" data-now-playing>YO — a short film about art, AI and identity</p>
+  <div class="grid g3" style="margin-top:12px">
+    <button class="tile" data-yt="U5-MvNoxlu8" data-label="YO — a short film about art, AI and identity"><img><span class="cap">YO<span class="meta">Art, AI and identity · 2:43</span></span></button>
+    <button class="tile" data-yt="LOv8gq1NETg" data-label="UNKNOWN CITIZEN — AI-assisted short film"><img><span class="cap">Unknown Citizen<span class="meta">Freedom, labor and technology · 2:50</span></span></button>
+    <button class="tile" data-yt="A_I_2mBBAmw" data-label="ALL WATCHED OVER — freedom in the age of AI"><img><span class="cap">All Watched Over<span class="meta">After Richard Brautigan's 1967 poem · 3:12</span></span></button>
+  </div>
+</div></section>
+
+<section id="links"><div class="wrap">
+  <div class="eyebrow">Links</div>
+  <h2>More</h2>
+  <ul class="list">
+    <li><a href="https://www.robnilssonartforms.com" target="_blank" rel="noopener">Rob Nilsson Art Forms</a>: Rob Nilsson's films, paintings and books</li>
+    <li><a href="https://www.youtube.com/@robnilssonartforms" target="_blank" rel="noopener">@robnilssonartforms on YouTube</a></li>
+    <li><a href="../films/nomad-trilogy/">Nomad Trilogy</a>: Arid Cut, Center Divide and Faultline</li>
+    <li><a href="../films/the-way-things-seem-to-be/">The Way Things Seem to Be</a>: my four-hour portrait of Rob Nilsson</li>
+  </ul>
+</div></section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork"><img alt=""><p></p></div>
+
+<footer><div class="wrap"><a href="../">← Back to Zhan Petrov</a></div></footer>
+
+<script>
+(function () {
+  var RNAF = 'https://www.robnilssonartforms.com/product-page/';
+  // [file, title, medium, place, year, era, product slug]
+  var WORKS = [
+    ['lagos-harbor', 'Lagos Harbor', 'Pen & ink', 'Lagos, Nigeria', 1963, 'africa', 'lagos-harbor-pen-ink'],
+    ['fernando-po-harbor', 'Fernando Po Harbor', 'Gouache on paper', 'Fernando Po', 1966, 'africa', 'fernando-po-harbor-gouache-on-paper'],
+    ['at-lunch', 'At Lunch', 'Gouache', 'Fernando Po', 1966, 'africa', 'at-lunch-gouache'],
+    ['beached-boat', 'Beached Boat', 'Gouache', 'Fernando Po', 1966, 'africa', 'beached-boat-gouache'],
+    ['bullfight', 'Bullfight', 'Gouache', 'Fernando Po', 1966, 'africa', 'bullfight-gouache'],
+    ['forest-storm', 'Forest Storm', 'Gouache', 'Fernando Po', 1966, 'africa', 'forest-storm-gouache'],
+    ['boston-freeway', 'Boston Freeway', 'Acrylic on canvas', 'Boston', 1967, 'boston', 'boston-freeway-acrylic-on-canvas'],
+    ['leather-worker', 'Leather Worker', 'Acrylic on canvas', 'Boston', 1967, 'boston', 'leather-worker-acrylic-on-canvas'],
+    ['angry-head', 'Angry Head', 'Acrylic on canvas', 'Marin County', 1968, 'marin', 'angry-head-acrylic-on-canvas'],
+    ['anger', 'Anger', 'Acrylic on canvas', 'Marin County', 1969, 'marin', 'anger-acrylic-on-canvas'],
+    ['bolinas-ridge', 'Bolinas Ridge', 'Ink wash', 'Marin County', 1970, 'marin', 'bolinas-ridge-ink-wash'],
+    ['dark-light-self-portrait', 'Dark Light Self Portrait', 'Watercolor', 'Marin County', 1973, 'marin', 'dark-light-self-portrait-watercolor'],
+    ['demagogue', 'Demagogue', 'Acrylic on canvas', 'Berkeley', 2000, 'berkeley', 'demagogue-acrylic-on-canvas'],
+    ['men-in-cars-4', 'Men in Cars #4', 'Acrylic', 'Berkeley', 2004, 'berkeley', 'men-in-cars-4-acrylic'],
+    ['green-surf', 'Green Surf', 'Acrylic', 'Berkeley', 2008, 'berkeley', 'green-surf-acrylic'],
+    ['flamenco', 'Flamenco', 'Acrylic on canvas', 'Berkeley', 2009, 'berkeley', 'flamenco-acrylic-on-canvas'],
+    ['birth', 'Birth', 'Acrylic on canvas', 'Berkeley', 2015, 'berkeley', 'birth-acrylic-on-canvas'],
+    ['lilith-in-air', 'Lilith in Air (Lightbox)', 'Acrylic in lightbox', 'Berkeley', 2020, 'berkeley', 'lilith-in-air-lightbox-acrylic-in-lightbox']
+  ];
+  var ERAS = [['', 'All'], ['africa', 'Nigeria & Fernando Po · 1963–66'], ['boston', 'Boston · 1967'], ['marin', 'Marin County · 1968–73'], ['berkeley', 'Berkeley · 2000–2020']];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  var g = document.getElementById('gallery');
+  g.innerHTML = WORKS.map(function (w) {
+    var cap = w[1] + ' · ' + w[2] + ' · ' + w[3] + ' ' + w[4];
+    return '<figure class="work" data-era="' + w[5] + '"><img src="img/rob/' + w[0] + '.jpg" alt="' + esc(w[1]) + '" loading="lazy" data-full="img/rob/' + w[0] + '.jpg" data-cap="' + esc(cap) + '">' +
+      '<figcaption><b>' + esc(w[1]) + '</b>' + esc(w[2]) + ' · ' + esc(w[3]) + ', ' + w[4] + '<br><a href="' + RNAF + w[6] + '" target="_blank" rel="noopener">Rob Nilsson Art Forms ↗</a></figcaption></figure>';
+  }).join('');
+
+  var chips = document.getElementById('eras');
+  chips.innerHTML = ERAS.map(function (e) { return '<button class="chip" data-era="' + e[0] + '" aria-pressed="' + (e[0] === '') + '">' + e[1] + '</button>'; }).join('');
+  chips.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.chip'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    g.querySelectorAll('.work').forEach(function (w) { w.hidden = b.dataset.era && w.dataset.era !== b.dataset.era; });
+  });
+
+  // Lightbox for every artwork
+  var lb = document.getElementById('lightbox');
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-full]');
+    if (el && !lb.contains(el)) { lb.querySelector('img').src = el.dataset.full; lb.querySelector('p').innerHTML = el.dataset.cap || ''; lb.classList.add('on'); return; }
+    if (lb.contains(ev.target)) lb.classList.remove('on');
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lb.classList.remove('on'); });
+})();
+</script>
+<script src="../assets/hub.js"></script>
+</body>
+</html>

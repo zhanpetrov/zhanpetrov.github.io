@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhan Petrov — Producer, Director, Editor</title>
+<meta name="description" content="Zhan Petrov: producer, director and editor in the Bay Area. Feature documentaries, multi-camera productions, and production tools built with AI agents.">
+<meta property="og:title" content="Zhan Petrov — Producer, Director, Editor">
+<meta property="og:description" content="Films, studio work, and production tools built with AI agents.">
+<style>
+  :root{
+    --bg:#0e0e0f; --panel:#17171a; --line:#2a2a2f; --text:#ececee; --muted:#9a9aa3;
+    --accent:#7cc4ff; --accent2:#c6a7ff; --todo:#ffb454;
+    --max:1120px; --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(14,14,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .name{font-weight:700;letter-spacing:.02em;color:var(--text)}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+  nav ul a{color:var(--muted)} nav ul a:hover{color:var(--text);text-decoration:none}
+  @media(max-width:760px){nav ul{display:none}}
+
+  header.hero{padding:72px 0 40px}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:12px 0 16px;letter-spacing:-.02em}
+  .lede{font-size:clamp(18px,2.2vw,22px);color:#cfcfd4;max-width:760px;margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:14px;background:var(--panel)}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
+
+  .video{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .reel{margin-top:40px}
+
+  section,#reel{scroll-margin-top:64px}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 12px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:720px;margin:0 0 36px}
+
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:20px;line-height:1.25}
+  .meta{font-size:13px;color:var(--muted)}
+  .role{display:inline-block;font-size:12px;font-weight:600;color:var(--accent2);border:1px solid #3a3150;border-radius:999px;padding:2px 10px;width:fit-content}
+  .card ul{margin:0;padding-left:18px;color:#cfcfd4;font-size:15px}
+  .card p{margin:0;color:#cfcfd4;font-size:15px}
+  .card .links{margin-top:auto;font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+  .feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+  @media(max-width:900px){.feature{grid-template-columns:1fr}}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 36px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .stat b{display:block;font-size:28px;letter-spacing:-.01em}
+  .stat span{color:var(--muted);font-size:13px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13px;color:#cfcfd4;background:#1f1f24;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+
+  .pipeline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+  .pipeline .step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .pipeline .arrow{color:var(--muted)}
+
+  /* Placeholder slots: visible only while ?draft is in the URL, so the live page never shows them */
+  .todo{display:none;border:1px dashed var(--todo);color:var(--todo);border-radius:var(--r);padding:16px;font-size:14px;background:rgba(255,180,84,.05)}
+  body.draft .todo{display:block}
+  .todo.box{aspect-ratio:16/9;display:none;align-items:center;justify-content:center;text-align:center}
+  body.draft .todo.box{display:flex}
+  body.draft .todo.inline{display:inline;padding:0 6px}
+
+  .list{columns:2;column-gap:40px;padding-left:18px;color:#cfcfd4}
+  @media(max-width:640px){.list{columns:1}}
+  .list li{break-inside:avoid;margin-bottom:6px}
+
+  footer{border-top:1px solid var(--line);padding:48px 0 64px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).has('draft'))document.body.classList.add('draft')</script>
+
+<nav><div class="wrap">
+  <a class="name" href="#top">Zhan Petrov</a>
+  <ul>
+    <li><a href="#antigravity">Antigravity</a></li>
+    <li><a href="#films">Films</a></li>
+    <li><a href="#art">Art</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Producer · Director · Editor · Bay Area</div>
+  <h1>I make films, and I build production tools with AI agents.</h1>
+  <p class="lede">Eight years producing with filmmaker Rob Nilsson, from multi-camera shoots to a four-hour feature documentary that premiered with the California Film Institute. Today I direct, shoot and cut, and I build the software that runs my edit room in Antigravity.</p>
+  <div class="btns">
+    <a class="btn primary" href="#reel">Watch the reel</a>
+    <a class="btn" href="resume.pdf">Resume (PDF)</a>
+    <a class="btn" href="https://www.imdb.com/name/nm12665407/" target="_blank" rel="noopener">IMDb</a>
+    <a class="btn" href="https://www.linkedin.com/in/zhan-petrov-6772341a0/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://www.youtube.com/channel/UCFVsk5TWJPDgA6UKyEbn3sQ" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn" href="https://github.com/zhanpetrov" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="reel" id="reel">
+    <!-- REEL: replace the placeholder below with your 60–90 s reel:
+         <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Zhan Petrov reel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div> -->
+    <div class="todo box">REEL GOES HERE · 60–90 s · open with a tech/product moment, then studio, then your strongest film shots</div>
+  </div>
+</div></header>
+
+<section id="antigravity"><div class="wrap">
+  <div class="eyebrow">Already working in Antigravity</div>
+  <h2>I build my production pipeline with coding agents.</h2>
+  <p class="sub">I use Google Antigravity and other coding agents to build the tools my films run on: an agent that drives Adobe Premiere, a shot-by-shot edit room for a nine-camera feature, and live-stream products used by the public. Here is one of those builds, shot, screen-recorded and cut the way I'd make a developer video.</p>
+
+  <!-- ANTIGRAVITY DEMO: 2–3 min screen-recorded build walkthrough with your voiceover. Replace the placeholder with an iframe like the reel's. -->
+  <div class="todo box">ANTIGRAVITY BUILD VIDEO GOES HERE · 2–3 min · screen recording + voiceover + clean edit + thumbnail</div>
+
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card">
+      <span class="role">Agent tooling</span>
+      <h3>Premiere Rig</h3>
+      <p>An agent rig for Adobe Premiere: command line, skills and guard rails that let a coding agent assemble, conform and export timelines. A companion rig covers Creative Cloud services and Media Encoder.</p>
+    </div>
+    <div class="card">
+      <span class="role">Edit room</span>
+      <h3>Precipice Edit Room</h3>
+      <p>Shot-by-shot dailies, transcripts and a close-up index across 9 cameras, 24 scenes and 35+ cast members, so a director can find any line or reaction in seconds.</p>
+    </div>
+    <div class="card">
+      <span class="role">Work log</span>
+      <h3>63 Antigravity sessions</h3>
+      <p>A consolidated log of my Antigravity work: media archives, edit panels, film sites and launch assets, shipped as working software rather than mockups.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="films"><div class="wrap">
+  <div class="eyebrow">Films</div>
+  <h2>Selected work</h2>
+  <p class="sub">Features, shorts and documentaries, from development and shooting through the edit, sound and delivery.</p>
+
+  <div class="stats">
+    <div class="stat"><b>8+ yrs</b><span>producing with Rob Nilsson</span></div>
+    <div class="stat"><b>4 hrs</b><span>feature documentary, premiered with CFI</span></div>
+    <div class="stat"><b>200 TB+</b><span>mixed-format media managed end to end</span></div>
+    <div class="stat"><b>9 cameras</b><span>multi-cam feature in production</span></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card feature">
+      <div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/izrzYdDsYCs?rel=0" title="The Way Things Seem to Be — trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span class="role">Director &amp; Producer</span>
+        <h3>The Way Things Seem to Be</h3>
+        <div class="meta">Feature documentary · 4 hrs · Bay Area · 2022–2026</div>
+        <ul>
+          <li>Led production from development through a world premiere presented by the California Film Institute.</li>
+          <li>Owned schedule, budget trade-offs and delivery across a multi-year production.</li>
+          <li>Designed ingest, organization and delivery for 200 TB+ of mixed-format media.</li>
+          <li>Finished the sound with two-time Academy Award winner Al Nelson of Skywalker Sound.</li>
+        </ul>
+        <div class="links"><a href="films/the-way-things-seem-to-be/"><b>Film page: watch with the 125-scene index →</b></a> · <a href="films/the-way-things-seem-to-be/archive/">Full interactive archive: 70 people, 29 films, trailer EDL, delivery formats →</a></div>
+      </div>
+    </div>
+
+    <div class="card feature">
+      <div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6Yuyj0Jo7mU?rel=0" title="220 — An AI Autobiography, teaser" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span class="role">Co-director · Co-producer · Director of photography</span>
+        <h3>220 — An AI Autobiography</h3>
+        <div class="meta">Open-source documentary · 25 min · 220 Labs · v0.1 premiered October 2026</div>
+        <ul>
+          <li>A Google Gemini workshop at NASA Ames, intercut with the Claude agents that worked through the same day.</li>
+          <li>Shot on two phones and camera glasses; edited by Claude Opus 5.5, which chose every cut.</li>
+          <li>Developed like software: the cut lists, render scripts and credits are in a public repo, and a merged pull request changes the film.</li>
+        </ul>
+        <div class="links"><a href="films/220/"><b>Film page: full film, chapters, film as code →</b></a> · <a href="https://github.com/220labs/220-film" target="_blank" rel="noopener">Repo ↗</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="role">Producer · multi-camera</span>
+      <h3>Precipice</h3>
+      <div class="meta">Feature by Rob Nilsson · 9 cameras · 24 scenes · in production</div>
+      <p>A nine-camera ensemble feature with 35+ cast. I run the dailies, the media archive and the edit room tooling.</p>
+      <div class="todo">Add: your on-set role (camera? lighting? sound?) and 2 behind-the-scenes stills</div>
+    </div>
+
+    <div class="card">
+      <span class="role">Director</span>
+      <h3>How I See</h3>
+      <div class="meta">Short documentary · 2025 · 15 min · black &amp; white · Tenderloin, San Francisco</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gpwR2AdfO5U?rel=0" title="How I See — full film" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <p>Director, writer, editor and one of the camera operators.</p>
+      <div class="links"><a href="films/how-i-see/"><b>Film page: full film, street interviews, credits →</b></a></div>
+    </div>
+
+    <div class="card">
+      <span class="role">Director · Editor</span>
+      <h3>Who Gives a Damn?</h3>
+      <div class="meta">Satirical editorial short · 5 min · 50 picture events</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/7Q_azoXi0Jw?rel=0" title="Who Gives a Damn?" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="links"><a href="https://zhanpetrov.github.io/who-gives-a-damn/" target="_blank" rel="noopener">Film page</a></div>
+    </div>
+
+    <div class="card">
+      <span class="role">Co-producer · Cinematographer · Editor</span>
+      <h3>Nomad Trilogy: Center Divide · Faultline</h3>
+      <div class="meta">Rob Nilsson · improvised features · Mill Valley Film Festival premieres 2019, 2021, 2022 · Faultline acquired by Kino Lorber</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VUkQumZ8ouw?rel=0" title="Faultline — trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <p>Co-produced, shot and edited parts 2 and 3 of Rob Nilsson's improvised road trilogy across the drought-struck West.</p>
+      <div class="links"><a href="films/nomad-trilogy/"><b>Trilogy page: all three trailers, festival talks →</b></a> · <a href="https://www.robnilssonartforms.com/movies/faultline-(2022)" target="_blank" rel="noopener">Rob Nilsson Art Forms ↗</a></div>
+    </div>
+
+    <div class="card">
+      <span class="role">Delivery &amp; archive</span>
+      <h3>On the Edge · On the Edge… Again</h3>
+      <div class="meta">Rob Nilsson · 1986 restored theatrical version and 2025 director's cut</div>
+      <p>Built the distributor delivery hub and searchable archive for Kino Lorber's release of both versions.</p>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VLpMpUhkNnQ?rel=0" title="On the Edge… Again — trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    </div>
+
+    <div class="card">
+      <span class="role">Director · album &amp; film</span>
+      <h3>Digital Cowboy: A Night in 29 Palms</h3>
+      <div class="meta">Album and film with Lyuba · vertical launch reels</div>
+      <p>A music film with a set of 9:16 launch reels cut for social release.</p>
+      <div class="todo">Add: one 9:16 launch reel embed (shows social packaging)</div>
+    </div>
+
+    <div class="card">
+      <span class="role">Director</span>
+      <h3>Love Funeral</h3>
+      <div class="meta">Experimental feature · 2021 · 73 min · 4 iPhones, one take · 5 festival awards</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/GBeCB92evww?rel=0" title="Love Funeral — trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <p>Four phone cameras on screen at once, in real time, with no edits. Director, director of photography, editor and producer.</p>
+      <div class="links"><a href="films/love-funeral/"><b>Film page: full film, camera takes, awards →</b></a></div>
+    </div>
+
+    <div class="card">
+      <span class="role">Director</span>
+      <h3>Water Break</h3>
+      <div class="meta">Feature · 73 min · black &amp; white · produced by Rob Nilsson · Citizen Cinema</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9FvsUfzKfcQ?rel=0" title="Water Break — trailer" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="todo">Add: year, runtime, one-line logline</div>
+    </div>
+
+    <div class="card">
+      <span class="role">Director</span>
+      <h3>Helen (The Eden Cut)</h3>
+      <div class="meta">Psychological horror · 87 min</div>
+      <div class="todo">Add: year, trailer link</div>
+    </div>
+  </div>
+
+  <h3 style="margin:40px 0 12px">Also</h3>
+  <ul class="list">
+    <li><b>You Expect Too Much</b> — director</li>
+    <li><b>Spiral</b> — dir. Andrey Volgin</li>
+    <li><b>Kazakh Business in America</b> — dir. Zhaniskhan Momyshev</li>
+    <li><b>Strung Out</b></li>
+  </ul>
+  <p class="meta" style="margin-top:12px">Full credits on <a href="https://www.imdb.com/name/nm12665407/" target="_blank" rel="noopener">IMDb</a>.</p>
+</div></section>
+
+<section id="art"><div class="wrap">
+  <div class="eyebrow">Art &amp; early AI</div>
+  <h2>Multi-Art, paintings and AI experiments</h2>
+  <p class="sub">GAZA, a multi-art light installation I made with Rob Nilsson; a selection of his paintings from sixty years; and my first AI image and video experiments from 2023 and 2024, which led to my AI-assisted short films.</p>
+  <div class="grid g3">
+    <a class="card" href="art/#multi-art" style="text-decoration:none;color:inherit"><img src="art/img/rob/gaza.jpg" alt="GAZA, multi-art light installation" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" loading="lazy"><span class="role">With Rob Nilsson</span><h3>GAZA · Multi-Art</h3><div class="meta">Light installation · Berkeley 2024 · 90 × 40 in</div></a>
+    <a class="card" href="art/#paintings" style="text-decoration:none;color:inherit"><img src="art/img/rob/flamenco.jpg" alt="Flamenco, by Rob Nilsson" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" loading="lazy"><span class="role">Rob Nilsson</span><h3>Paintings</h3><div class="meta">Nigeria, Boston, Marin, Berkeley · 1963–2020</div></a>
+    <a class="card" href="art/#ai" style="text-decoration:none;color:inherit"><img src="art/img/ai/firefly-4.jpg" alt="Adobe Firefly experiment, 2023" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" loading="lazy"><span class="role">Zhan Petrov</span><h3>Early AI experiments</h3><div class="meta">Firefly, AI upscaling, Runway Gen-2 · 2023–2024</div></a>
+  </div>
+  <div class="links" style="margin-top:14px"><a href="art/"><b>Art page →</b></a> · <a href="https://www.robnilssonartforms.com" target="_blank" rel="noopener">Rob Nilsson Art Forms ↗</a></div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <div class="eyebrow">Built with AI agents</div>
+  <h2>Products and tools I've shipped</h2>
+  <p class="sub">Working software, live on the web, built with coding agents. Each started as a production problem.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <span class="role">Live product</span>
+      <h3>Digital Live Zoo</h3>
+      <p>Every free live animal cam on YouTube in one place: 334 cams on six continents. The Main Stage tours the planet and learns from viewers when to cut to the next cam, scoring each stream for action, movement and trending audiences every 30 minutes.</p>
+      <div class="links"><a href="https://digitallivezoo.com" target="_blank" rel="noopener">digitallivezoo.com</a><a href="https://github.com/zhanpetrov/digital-live-zoo" target="_blank" rel="noopener">Code</a></div>
+    </div>
+    <div class="card">
+      <span class="role">Writer &amp; editor tool</span>
+      <h3>Film Script Lab</h3>
+      <p>Turns any YouTube video into a verbatim shooting screenplay, with every line tied back to its source timestamp. Exports to Fountain, print-ready PDF, and a source log for legal clearance.</p>
+      <div class="links"><a href="https://scriptlab.cloud" target="_blank" rel="noopener">scriptlab.cloud</a><a href="https://github.com/zhanpetrov/scriptlab" target="_blank" rel="noopener">Code</a></div>
+    </div>
+    <div class="card">
+      <span class="role">Research prototype</span>
+      <h3>Everyone Is Talking</h3>
+      <p>A radio dial for the world's political speech, built on a research registry of 1,456 broadcasts, from town councils to national parliaments. Turn the dial and land in a real room.</p>
+      <div class="links"><a href="https://github.com/zhanpetrov/everyone-is-talking" target="_blank" rel="noopener">Code</a></div>
+    </div>
+    <div class="card">
+      <span class="role">Film release sites</span>
+      <h3>Screening rooms &amp; film sites</h3>
+      <p>Release sites with trailers, rental checkout and screening rooms, including a bilingual English/Japanese site for <i>Kinobu</i>, a documentary by Chikara Motomura.</p>
+      <div class="links"><a href="https://howisee.homes/" target="_blank" rel="noopener">How I See</a><a href="https://zhanpetrov.github.io/kinobu/" target="_blank" rel="noopener">Kinobu</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="studio"><div class="wrap">
+  <div class="eyebrow">Studio, live &amp; workflow</div>
+  <h2>On set, on air, and in the archive</h2>
+  <p class="sub">Camera, lighting and sound on set; disciplined media handling after the shoot.</p>
+
+  <div class="grid g3">
+    <div class="todo box">BTS PHOTO · you operating camera</div>
+    <div class="todo box">BTS PHOTO · lighting setup</div>
+    <div class="todo box">BTS PHOTO · sound / live switcher</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card">
+      <span class="role">Live</span>
+      <h3>Northern Lights — Live Q&amp;A at the Roxie</h3>
+      <div class="meta">Streamed live on the Rob Nilsson Art Forms channel · 26 min</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/iQo1vtqfJWs?rel=0" title="Northern Lights — Live Q&amp;A at the Roxie" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="todo">Confirm your role on this stream (camera? switching? streaming setup?) and the gear used</div>
+    </div>
+    <div class="card">
+      <span class="role">Channel</span>
+      <h3>Rob Nilsson Art Forms on YouTube</h3>
+      <p>The channel I co-run for Rob Nilsson's work: trailers, 4K restorations, director's statements and festival Q&amp;As, with 2,100+ subscribers.</p>
+      <div class="links"><a href="https://www.youtube.com/@robnilssonartforms" target="_blank" rel="noopener">@robnilssonartforms</a></div>
+    </div>
+    <div class="card">
+      <h3>Gear &amp; software</h3>
+      <div class="tags">
+        <span class="tag">Adobe Premiere Pro</span><span class="tag">After Effects</span><span class="tag">Photoshop</span><span class="tag">Figma</span>
+        <span class="tag">Multi-camera production</span><span class="tag">Google Flow</span><span class="tag">ElevenLabs</span><span class="tag">Topaz AI</span><span class="tag">Antigravity</span>
+      </div>
+      <div class="todo">Add: your cameras, lights, audio kit, and OBS / ATEM if you've used them</div>
+    </div>
+    <div class="card">
+      <h3>Media pipeline</h3>
+      <div class="pipeline">
+        <span class="step">Offload &amp; verify</span><span class="arrow">→</span>
+        <span class="step">Organize &amp; index</span><span class="arrow">→</span>
+        <span class="step">Transcribe &amp; tag</span><span class="arrow">→</span>
+        <span class="step">Edit &amp; finish</span><span class="arrow">→</span>
+        <span class="step">Deliver &amp; archive</span>
+      </div>
+      <p>Built and run for 200 TB+ of mixed-format footage across multi-year productions, with shot-by-shot transcripts so any moment is searchable.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow">About</div>
+  <h2>Zhan Petrov</h2>
+  <div class="grid g2">
+    <div>
+      <p class="lede" style="font-size:18px">I'm a producer, director and editor in the Bay Area. Since 2017 I've worked alongside independent filmmaker Rob Nilsson and co-founded Rob Nilsson Art Forms, which restores, produces and distributes his films, art and books.</p>
+      <p style="color:#cfcfd4">My work sits where filmmaking meets software. I direct and cut, and I build the tools that make the edit faster: agent rigs for Premiere, searchable dailies, and AI-assisted voice, audio and enhancement workflows.</p>
+    </div>
+    <div class="card">
+      <h3>Education</h3>
+      <ul>
+        <li>Film Studies — De Anza College</li>
+        <li>AI-Driven Leadership Program — Stanford University</li>
+      </ul>
+      <div class="links"><a href="resume.pdf">Download resume (PDF)</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="eyebrow">Contact</div>
+  <h2>Let's make something.</h2>
+  <div class="btns">
+    <a class="btn primary" href="mailto:zhanpetrov8@gmail.com">zhanpetrov8@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/zhan-petrov-6772341a0/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://www.imdb.com/name/nm12665407/" target="_blank" rel="noopener">IMDb</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Zhan Petrov · Built with AI coding agents · <a href="https://github.com/zhanpetrov">github.com/zhanpetrov</a></div></footer>
+</body>
+</html>

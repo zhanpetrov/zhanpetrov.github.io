@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Apple-style layer for THE WAY THINGS SEEM TO BE.
+   Loaded after main.css. It only changes the look (palette, type, shapes);
+   every section, link and piece of data from main.css / app.js stays.
+   Scoped to html[data-theme="dark"|"light"] so the WCAG AAA contrast theme
+   is left exactly as it was.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --bg-deep: #000000;
+  --bg-surface: #000000;
+  --bg-card: #1c1c1e;
+  --bg-card-hover: #2c2c2e;
+  --bg-panel: #1c1c1e;
+  --bg-glass: rgba(22, 22, 23, 0.72);
+  --bg-glass-heavy: rgba(22, 22, 23, 0.8);
+  --bg-fill: rgba(118, 118, 128, 0.24);
+  --bg-fill-hover: rgba(118, 118, 128, 0.34);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-muted: #86868b;
+
+  --accent-blue: #2997ff;
+  --accent-blue-hover: #409cff;
+  --accent-solid: #0071e3;
+  --accent-gold: #2997ff;
+  --accent-gold-dim: rgba(41, 151, 255, 0.14);
+  --accent-poetics: #ffd60a;
+  --accent-crimson: #ff453a;
+  --accent-cyan: #64d2ff;
+  --accent-emerald: #30d158;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-gold: rgba(255, 255, 255, 0.14);
+  --shadow-card: none;
+}
+
+html[data-theme="light"] {
+  --bg-deep: #f5f5f7;
+  --bg-surface: #f5f5f7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fbfbfd;
+  --bg-panel: #f5f5f7;
+  --bg-glass: rgba(251, 251, 253, 0.8);
+  --bg-glass-heavy: rgba(251, 251, 253, 0.88);
+  --bg-fill: rgba(0, 0, 0, 0.05);
+  --bg-fill-hover: rgba(0, 0, 0, 0.09);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-muted: #86868b;
+
+  --accent-blue: #0071e3;
+  --accent-blue-hover: #0077ed;
+  --accent-solid: #0071e3;
+  --accent-gold: #0066cc;
+  --accent-gold-dim: rgba(0, 113, 227, 0.1);
+  --accent-poetics: #b25000;
+  --accent-crimson: #e30000;
+  --accent-cyan: #0071e3;
+  --accent-emerald: #248a3d;
+
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.1);
+  --border-gold: rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
+html:is([data-theme="dark"], [data-theme="light"]) {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+html:is([data-theme="dark"], [data-theme="light"]) body {
+  background: var(--bg-deep);
+  letter-spacing: -0.003em;
+}
+
+/* Small labels written in the typewriter font read as normal UI text now.
+   Only the uppercase/coloured label ones change; IDs, timecodes and code keep mono. */
+html:is([data-theme="dark"], [data-theme="light"]) [style*="font-family:var(--font-mono)"]:is([style*="uppercase"], [style*="--accent-gold"]) {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 600;
+}
+
+/* Triad colour for Poetics stays its own colour, not the new blue accent */
+html:is([data-theme="dark"], [data-theme="light"]) :is(.badge-POETICS) { color: var(--accent-poetics); }
+html:is([data-theme="dark"], [data-theme="light"]) .timeline-scene-tick.triad-POETICS { background: var(--accent-poetics); }
+
+/* ---------- Credo ribbon: quiet, not shouting ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) .credo-ribbon {
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-strong);
+  font-size: 0.72rem;
+}
+html:is([data-theme="dark"], [data-theme="light"]) :is(.credo-title, .credo-pill) {
+  text-transform: lowercase;
+  letter-spacing: 0;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .credo-title::first-letter,
+html:is([data-theme="dark"], [data-theme="light"]) .credo-pill::first-letter { text-transform: uppercase; }
+html:is([data-theme="dark"], [data-theme="light"]) .credo-title { font-weight: 600; }
+
+/* ---------- Header: frosted bar ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) .top-nav {
+  background: var(--bg-glass);
+  border-bottom: 0.5px solid var(--border-strong);
+}
+html:is([data-theme="dark"], [data-theme="light"]) .brand-mark {
+  background: var(--text-primary);
+  color: var(--bg-deep);
+  box-shadow: none;
+  border-radius: 9px;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .brand-title { letter-spacing: -0.01em; }
+html:is([data-theme="dark"], [data-theme="light"]) :is(.utility-btn, .nav-link) {
+  background: var(--bg-fill);
+  border: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+html:is([data-theme="dark"], [data-theme="light"]) :is(.utility-btn, .nav-link):hover { background: var(--bg-fill-hover); }
+html:is([data-theme="dark"], [data-theme="light"]) .utility-btn.primary-search {
+  background: var(--accent-solid);
+  color: #fff;
+}
+html:is([data-theme="dark"], [data-theme="light"]) :is(.utility-btn.active, .nav-link.active) {
+  background: var(--text-primary);
+  color: var(--bg-deep);
+}
+html:is([data-theme="dark"], [data-theme="light"]) .saved-pill { background: var(--accent-solid); color: #fff; }
+html:is([data-theme="dark"], [data-theme="light"]) .kbd-hint { background: transparent; border-color: var(--border-strong); }
+
+/* ---------- Hero: sits on the page, no glowing card ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) .hero {
+  background: var(--bg-card);
+  border: 0;
+  box-shadow: var(--shadow-card);
+}
+html:is([data-theme="dark"], [data-theme="light"]) .hero-eyebrow {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent-blue);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .hero-title { font-weight: 700; letter-spacing: -0.025em; }
+html:is([data-theme="dark"], [data-theme="light"]) .hero-quote-box {
+  background: var(--bg-fill);
+  font-style: normal;
+}
+
+/* ---------- Buttons ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) :is(.btn, .btn-sm) {
+  background: var(--bg-fill);
+  border: 0;
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+html:is([data-theme="dark"], [data-theme="light"]) :is(.btn, .btn-sm):hover { background: var(--bg-fill-hover); }
+html:is([data-theme="dark"], [data-theme="light"]) :is(.btn-primary, .btn-gold, .btn-sm.primary) {
+  background: var(--accent-solid);
+  color: #fff;
+}
+html:is([data-theme="dark"], [data-theme="light"]) :is(.btn-primary, .btn-gold, .btn-sm.primary):hover { background: #0077ed; }
+
+/* TMDB / IMDb / Wikipedia links: tinted pills instead of yellow blocks */
+html:is([data-theme="dark"], [data-theme="light"]) :is(.tmdb-badge, .imdb-badge, .wiki-badge) {
+  background: var(--accent-gold-dim);
+  color: var(--accent-blue);
+  border: 0;
+  border-radius: 980px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .tmdb-badge {
+  background: rgba(1, 180, 228, 0.16);
+  color: #4dd0e1;
+}
+html[data-theme="light"] .tmdb-badge {
+  background: rgba(1, 130, 172, 0.11);
+  color: #006994;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .wiki-badge { background: var(--bg-fill); color: var(--text-primary); }
+
+/* ---------- Cards & stats ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) :is(.stat-card, .person-card, .pathway-card, .harvard-module-card,
+  .letter-card, .live-inspector, .stream-tab, .citation-studio-card, .harvard-banner-card, .drive-match-item,
+  .scene-card, .edl-console, .format-table-wrap, .dossier-modal-card, .command-palette-card) {
+  border-color: transparent;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .stat-card { background: var(--bg-fill); }
+html[data-theme="light"] :is(.person-card, .pathway-card, .harvard-module-card, .letter-card, .scene-card) {
+  box-shadow: var(--shadow-card);
+}
+html:is([data-theme="dark"], [data-theme="light"]) .stream-tab.active {
+  border-color: var(--accent-blue);
+  background: var(--accent-gold-dim);
+}
+
+/* ---------- Section headings ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) .section-kicker {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .section-title { font-weight: 700; letter-spacing: -0.022em; }
+
+/* ---------- Pills, chips, badges ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) :is(.badge, .person-cat-pill, .person-tier-tag, .pathway-badge, .stem-pill, .social-pill) {
+  background: var(--bg-fill);
+  border: 0;
+  border-radius: 980px;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .filter-chip {
+  background: var(--bg-fill);
+  border: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .filter-chip:hover { background: var(--bg-fill-hover); }
+html:is([data-theme="dark"], [data-theme="light"]) .filter-chip.active {
+  background: var(--text-primary);
+  color: var(--bg-deep);
+  border: 0;
+}
+
+/* ---------- Inputs ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) :is(.input-search, .select-filter, .omni-search-input) {
+  background: var(--bg-fill);
+  border: 0;
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+html:is([data-theme="dark"], [data-theme="light"]) :is(.input-search, .select-filter, .omni-search-input):focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.3);
+}
+
+/* ---------- Phone tab bar ---------- */
+html:is([data-theme="dark"], [data-theme="light"]) .mobile-bottom-dock {
+  background: var(--bg-glass);
+  border-top: 0.5px solid var(--border-strong);
+}
+html:is([data-theme="dark"], [data-theme="light"]) .dock-item {
+  color: var(--text-muted);
+  font-weight: 500;
+  background: transparent;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .dock-item.active {
+  color: var(--accent-blue);
+  background: transparent;
+  font-weight: 600;
+}
+
+html:is([data-theme="dark"], [data-theme="light"]) .toast-notification {
+  background: var(--bg-glass-heavy);
+  color: var(--text-primary);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  font-weight: 600;
+}
+html:is([data-theme="dark"], [data-theme="light"]) .site-footer { border-top-color: var(--border-subtle); }
